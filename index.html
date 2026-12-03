@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向本科生与初学研究者的双语指南。从选题、数据和模型复现出发，找到可验证的问题，并用实验和论文呈现你的研究。">
+  <meta name="theme-color" content="#f7f9f6">
+  <meta property="og:title" content="目标检测方向科研学习建议与科研流程">
+  <meta property="og:description" content="面向本科生与初学研究者的双语指南。从选题、数据和模型复现出发，找到可验证的问题，并用实验和论文呈现你的研究。">
+  <meta property="og:image" content="https://zhangkao.github.io/object-detection-research-guide/harbor.jpg">
+  <title>目标检测方向科研学习建议与科研流程</title>
+  <link rel="canonical" href="https://zhangkao.github.io/object-detection-research-guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://zhangkao.github.io/object-detection-research-guide/">
+  <link rel="alternate" hreflang="en" href="https://zhangkao.github.io/object-detection-research-guide/en.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>目标检测科研指南</span></a>
+      <nav class="toplinks" aria-label="主导航">
+        <a href="#workflow">科研流程</a>
+        <a href="#datasets">数据集</a>
+        <a href="#papers">重要论文</a>
+      </nav>
+      <div class="languages" aria-label="语言"><a href="index.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a><a href="en.html" lang="en" hreflang="en" data-switch>EN</a></div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero-background">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>面向本科生与初学研究者</p>
+          <h1>目标检测方向<br>科研学习建议<br>与科研流程</h1>
+          <p>从选题、数据和基线复现出发，找到值得研究的问题，再用实验和论文呈现你的发现。</p>
+          <div class="hero-actions"><a class="primary" href="#workflow">查看科研流程</a><a class="secondary" href="#datasets">浏览数据集</a></div>
+        </div>
+        <figure class="hero-media">
+          <div class="media-top"><span class="media-indicator"></span>航拍目标检测示意</div>
+          <input class="overlay-toggle" id="show-boxes" type="checkbox" checked>
+          <label class="toggle-label" for="show-boxes">显示标注框</label>
+          <div class="scene">
+            <img src="harbor.jpg" alt="合成的港口俯视图，码头旁有多艘船，岸上有车辆" width="1536" height="1024" fetchpriority="high">
+            <div class="annotations" aria-hidden="true">
+              <span class="bb boat-a"><i>船舶</i></span>
+              <span class="bb boat-b"><i>船舶</i></span>
+              <span class="bb boat-c"><i>船舶</i></span>
+              <span class="bb vehicle"><i>车辆</i></span>
+            </div>
+          </div>
+          <figcaption>合成图像 · 手工示意框</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap layout">
+      <aside class="side"><nav aria-label="本页目录"><h2>本页目录</h2><ul><li><a href="#workflow">科研流程</a></li><li><a href="#topic">选题</a></li><li><a href="#datasets">数据集</a></li><li><a href="#annotation">数据标注</a></li><li><a href="#papers">论文阅读</a></li><li><a href="#code">开源复现</a></li><li><a href="#failures">失败分析</a></li><li><a href="#method">方法设计</a></li><li><a href="#experiments">实验验证</a></li><li><a href="#writing">论文写作</a></li><li><a href="#timeline">时间安排</a></li><li><a href="#group">课题组实践</a></li></ul></nav></aside>
+      <article class="chapters" aria-label="指南正文">
+        <section class="chapter workflow" id="workflow" aria-labelledby="title-workflow">
+          <h2 id="title-workflow">整体科研流程</h2>
+          <p>把可复现的实验当作研究的起点。发现问题、提出假设、验证、分析、改进，反复迭代。新证据可能让你回到文献、重审数据，或改写研究问题。</p>
+          <ol class="steps"><li><a href="#topic"><span>01</span>确定问题</a></li><li><a href="#datasets"><span>02</span>准备数据</a></li><li><a href="#papers"><span>03</span>调研论文</a></li><li><a href="#code"><span>04</span>复现基线</a></li><li><a href="#failures"><span>05</span>诊断失败</a></li><li><a href="#method"><span>06</span>提出方法</a></li><li><a href="#experiments"><span>07</span>验证假设</a></li><li><a href="#writing"><span>08</span>写作与分享</a></li></ol>
+        </section>
+        <section class="chapter" id="topic" aria-labelledby="title-topic"><h2 id="title-topic">研究选题</h2><p>结合兴趣、技术基础、已获授权的数据与算力，将宽泛方向缩小为可测量的问题。可优先了解遥感、无人机、红外、海岸、小目标与开放词汇检测。</p>
+<div class="detail-grid"><div><h3>通用目标检测</h3><p>提高检测精度、效率和鲁棒性</p></div><div><h3>遥感图像目标检测</h3><p>大尺度图像、旋转目标、复杂背景</p></div><div><h3>无人机目标检测</h3><p>小目标、密集目标、视角变化</p></div><div><h3>小目标检测</h3><p>特征信息不足、空间细节丢失</p></div><div><h3>红外目标检测</h3><p>低对比度、弱纹理、背景干扰</p></div><div><h3>海岸与海洋目标检测</h3><p>远距离目标、海浪干扰、复杂天气</p></div><div><h3>细粒度目标检测</h3><p>相似类别之间的区分</p></div><div><h3>轻量化目标检测</h3><p>降低计算量，实现实时检测</p></div><div><h3>开放词汇目标检测</h3><p>检测训练阶段未见过的类别</p></div><div><h3>跨域目标检测</h3><p>不同场景、传感器和数据分布之间的泛化</p></div><div><h3>多模态目标检测</h3><p>可见光、红外及文本信息融合</p></div></div>
+<aside class="callout "><strong>选题示例</strong><p>在固定数据划分和输入分辨率时，哪些无人机目标最容易漏检？错误是否随目标像素面积或遮挡程度变化？</p></aside>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>1–2 页初步计划，涵盖背景、潜在问题、可用数据与算力、预期目标。</p></aside></section>
+<section class="chapter" id="datasets" aria-labelledby="title-datasets"><h2 id="title-datasets">收集与分析数据集</h2><p>先读数据集论文与文档，了解构建过程、类别定义、覆盖场景、标注协议、许可与局限。选定基准后记录版本和划分。</p>
+<div class="dataset-browser" data-datasets>
+        <div class="dataset-tabs" aria-label="数据集分类"><a href="#data-general" id="tab-general">普通自然场景</a><a href="#data-satellite" id="tab-satellite">卫星与航空遥感</a><a href="#data-uav" id="tab-uav">无人机</a><a href="#data-lab" id="tab-lab">课题组数据</a></div>
+        <div id="data-general" class="dataset-pane"><h3>普通自然场景</h3><ul class="resources"><li><a href="https://cocodataset.org/">MS COCO</a><span>通用目标检测主流基准</span></li><li><a href="http://host.robots.ox.ac.uk/pascal/VOC/">PASCAL VOC</a><span>经典数据集，适合入门</span></li><li><a href="https://www.objects365.org/">Objects365</a><span>大规模、多类别目标检测</span></li><li><a href="https://www.lvisdataset.org/">LVIS</a><span>长尾类别分布</span></li><li><a href="https://storage.googleapis.com/openimages/web/index.html">Open Images</a><span>大规模、多样化图像</span></li></ul></div><div id="data-satellite" class="dataset-pane"><h3>卫星与航空遥感</h3><ul class="resources"><li><a href="https://captain-whu.github.io/DOTA/">DOTA</a><span>旋转目标、多尺度目标</span></li><li><a href="https://arxiv.org/abs/1909.00133">DIOR</a><span>光学遥感通用目标检测</span></li><li><a href="https://www.gaofen-challenge.com/benchmark">FAIR1M</a><span>细粒度遥感目标检测</span></li><li><a href="https://docs.ultralytics.com/datasets/detect/xview/">xView</a><span>大规模俯视影像、小目标</span></li><li><a href="https://mmrotate.readthedocs.io/">HRSC2016</a><span>遥感船舶旋转目标检测</span></li><li><a href="https://github.com/TianwenZhang0825/Official-SSDD">SSDD</a><span>SAR图像船舶检测</span></li></ul></div><div id="data-uav" class="dataset-pane"><h3>无人机</h3><ul class="resources"><li><a href="https://github.com/VisDrone/VisDrone-Dataset">VisDrone</a><span>小目标、密集目标、遮挡</span></li><li><a href="https://sites.google.com/site/daviddo0323/projects/uavdt">UAVDT</a><span>无人机车辆检测与跟踪</span></li><li><a href="https://github.com/jwwangchn/AI-TOD">AI-TOD</a><span>航空影像极小目标检测</span></li><li><a href="https://seadronessee.cs.uni-tuebingen.de/">SeaDronesSee</a><span>无人机海洋场景目标检测</span></li></ul></div><div id="data-lab" class="dataset-pane"><h3>课题组数据</h3><p>请向导师或数据负责人确认可用数据、授权范围、标注状态和使用条件，以及是否允许展示样例、公开衍生数据或结果。海岸可见光、海岸红外、无人机图像或视频，以及其他遥感数据，是可咨询的研究场景示例。</p><p>获准后，在组内记录数据版本、传感器、场景、类别、划分和权限。可以研究公开基准覆盖不到的问题，或在授权范围内开展新数据集建设。</p></div>
+      </div>
+<h3>数据审查清单</h3>
+<ul class="body-list"><li>统计图像数、实例数、类别与子类分布、极小到大目标比例以及每张图的目标密度。</li><li>按场景和环境分组，包括城市、道路、海岸、昼夜、雨雾等。检查模糊、噪声、低对比度、漏标、错标与框的位置。</li><li>用 Python 绘制类别柱状图、尺度直方图和密度分布，记录训练、验证与测试集的样本量。</li></ul></section>
+<section class="chapter" id="annotation" aria-labelledby="title-annotation"><h2 id="title-annotation">学习数据标注</h2><p class="tag">教学示意</p><div class="box-grid">
+        <figure><div class="box-demo"><i class="hbb"></i></div><figcaption><strong>HBB</strong> 水平框，边与图像坐标轴平行</figcaption></figure>
+        <figure><div class="box-demo"><i class="obb"></i></div><figcaption><strong>OBB</strong> 旋转框，贴合目标朝向</figcaption></figure>
+      </div>
+<p>先制定类别、遮挡、截断、最小标注目标、忽略区域和旋转角度规范。抽样试标并双人复核，修订规范后再扩大标注。可用预训练模型预标注，由人工修正并查找漏标。</p>
+<p>常用格式包括 COCO JSON、YOLO TXT、PASCAL VOC XML 和 DOTA。转换后把样本框画回原图，检查坐标、类别编号、单位与角度。</p>
+<ul class="link-set"><li><a href="https://www.cvat.ai/">CVAT</a></li><li><a href="https://github.com/HumanSignal/labelImg">LabelImg</a></li><li><a href="https://labelstud.io/">Label Studio</a></li><li><a href="https://github.com/vietanhdev/anylabeling">AnyLabeling</a></li></ul>
+<aside class="callout "><strong>先按来源划分，再裁剪或增强</strong><p>同一视频序列的帧、同一原始遥感影像的图块放在同一划分。用验证集调参，保留独立测试集用于最终评估。</p></aside>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>数据集汇总表、数据统计及可视化、标注样例、质量记录与格式转换脚本。</p></aside></section>
+<section class="chapter" id="papers" aria-labelledby="title-papers"><h2 id="title-papers">阅读重要论文与文献调研</h2><p>沿两阶段、单阶段与端到端集合预测的演进脉络学习，并比较不同架构的表示、匹配、损失与后处理。</p>
+<ul class="resources"><li><a href="https://arxiv.org/abs/1506.01497">Faster R-CNN (2015)</a><span>两阶段检测、RPN</span></li><li><a href="https://arxiv.org/abs/1506.02640">YOLOv1 (2016)</a><span>单阶段实时检测</span></li><li><a href="https://arxiv.org/abs/1512.02325">SSD (2016)</a><span>多尺度检测</span></li><li><a href="https://arxiv.org/abs/1612.03144">FPN (2017)</a><span>多尺度特征融合</span></li><li><a href="https://arxiv.org/abs/1708.02002">RetinaNet (2017)</a><span>Focal Loss、样本不平衡</span></li><li><a href="https://arxiv.org/abs/1804.02767">YOLOv3 (2018)</a><span>多尺度预测</span></li><li><a href="https://arxiv.org/abs/1904.01355">FCOS (2019)</a><span>无锚框检测</span></li><li><a href="https://arxiv.org/abs/2005.12872">DETR (2020)</a><span>Transformer、集合预测、二分图匹配</span></li><li><a href="https://arxiv.org/abs/2010.04159">Deformable DETR (2021)</a><span>可变形注意力、多尺度特征</span></li><li><a href="https://arxiv.org/abs/2107.08430">YOLOX (2021)</a><span>解耦检测头、标签分配</span></li><li><a href="https://arxiv.org/abs/2203.03605">DINO (2023)</a><span>去噪训练、查询优化</span></li><li><a href="https://docs.ultralytics.com/models/">YOLOv8、YOLO11、YOLO26</a><span>现代YOLO检测架构与工程实现</span></li><li><a href="https://arxiv.org/abs/2304.08069">RT-DETR (2024)</a><span>实时端到端Transformer检测</span></li><li><a href="https://arxiv.org/abs/2405.14458">YOLOv10 (2024)</a><span>无NMS端到端检测</span></li><li><a href="https://arxiv.org/abs/2303.05499">Grounding DINO (2024)</a><span>视觉与语言融合、开放词汇检测</span></li><li><a href="https://arxiv.org/abs/2401.17270">YOLO-World (2024)</a><span>实时开放词汇检测</span></li></ul>
+<h3>技术要点与阅读模板</h3>
+<p>重点理解骨干网络、多尺度特征融合、检测头和 Transformer 解码器、有锚框与无锚框、标签分配、分类和边界框损失、IoU 系列、NMS、注意力、目标查询、匈牙利匹配、数据增强与训练策略。</p>
+<p>每篇记录问题及重要性、已有工作局限、核心机制和贡献、使用的数据与指标、关键实验证据、方法局限与后续方向。用 Excel、Notion 或 Markdown 建文献矩阵。</p>
+<p>继续追踪近三年的同主题论文。可关注 CVPR、ICCV、ECCV、AAAI、IJCAI、NeurIPS、ICLR、IEEE TPAMI、TIP、TCSVT、TGRS、JSTARS、Pattern Recognition、ISPRS JPRS 与 Remote Sensing。</p>
+<ul class="link-set"><li><a href="https://scholar.google.com/">Google Scholar</a></li><li><a href="https://arxiv.org/">arXiv</a></li><li><a href="https://openaccess.thecvf.com/">CVF Open Access</a></li></ul>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>扫读 15–30 篇，精读 5–10 篇核心论文，形成综述与对比表。</p></aside></section>
+<section class="chapter" id="code" aria-labelledby="title-code"><h2 id="title-code">学习开源代码与复现基准</h2><p>初学者可从 Ultralytics YOLO 入手，再比较 MMDetection 和 DETR 系列。沿代码追踪数据输入与预处理、特征前向、匹配、损失、反向传播、推理后处理与评估。</p>
+<ul class="resources"><li><a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLO</a><span>YOLO学习、训练与模型修改</span></li><li><a href="https://github.com/open-mmlab/mmdetection">MMDetection</a><span>多种目标检测算法复现</span></li><li><a href="https://github.com/open-mmlab/mmrotate">MMRotate</a><span>遥感旋转目标检测</span></li><li><a href="https://github.com/facebookresearch/detectron2">Detectron2</a><span>两阶段检测及其他视觉任务</span></li><li><a href="https://github.com/facebookresearch/detr">DETR</a><span>Transformer目标检测</span></li><li><a href="https://github.com/fundamentalvision/Deformable-DETR">Deformable DETR</a><span>多尺度可变形注意力检测</span></li><li><a href="https://github.com/IDEA-Research/DINO">DINO</a><span>高性能DETR类检测算法</span></li><li><a href="https://github.com/lyuwenyu/RT-DETR">RT-DETR</a><span>实时Transformer目标检测</span></li><li><a href="https://github.com/IDEA-Research/GroundingDINO">Grounding DINO</a><span>开放词汇目标检测</span></li></ul>
+<h3>复现步骤</h3>
+<ol class="body-list"><li>配置 Python、PyTorch、CUDA，锁定版本。运行预训练权重推理，检查数据加载与预测。</li><li>用小数据集试训，理解网络与损失。用完整公开数据训练和评估，记录与参考结果的差异；获得授权后可在组内数据重复。</li><li>每次只改一项结构、损失或训练策略，与原配置比较。保存配置、数据版本、种子、权重、运行命令及日志。</li></ol>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>在一致的评价协议下训练和评估 2–3 个代表性检测器，形成可复现基线。</p></aside></section>
+<section class="chapter" id="failures" aria-labelledby="title-failures"><h2 id="title-failures">分析现有方法的局限</h2><p>按场景、类别与子类、尺度和环境条件报告 AP、召回率及样本量。核对预测和真值，区分正确检测、漏检、背景误检、定位偏差、类别错误与重复检测。</p>
+<div class="detail-grid"><div><h3>极小目标</h3><p>无人机及卫星图像中的少像素目标容易漏检。</p></div><div><h3>密集与遮挡</h3><p>检查目标合并、漏检和重复检测。</p></div><div><h3>细粒度子类</h3><p>相似的飞机、船舶及车辆子类容易混淆。</p></div><div><h3>低对比度</h3><p>红外弱目标与夜间目标可能融入背景。</p></div><div><h3>背景干扰</h3><p>海浪、建筑和云层可能触发误检。</p></div><div><h3>旋转定位</h3><p>按角度及长宽比分组，检查水平框的定位误差。</p></div></div>
+<figure class="chart"><figcaption><strong>分场景 AP50</strong><span class="tag">教学示例 · 假设数据</span></figcaption><ul><li><span>普通场景</span><div class="bar" aria-hidden="true"><i style="--value:85.2%"></i></div><strong>85.2%</strong></li><li><span>无人机小目标</span><div class="bar" aria-hidden="true"><i style="--value:48.6%"></i></div><strong>48.6%</strong></li><li><span>密集目标</span><div class="bar" aria-hidden="true"><i style="--value:53.4%"></i></div><strong>53.4%</strong></li><li><span>夜间场景</span><div class="bar" aria-hidden="true"><i style="--value:42.7%"></i></div><strong>42.7%</strong></li><li><span>红外弱目标</span><div class="bar" aria-hidden="true"><i style="--value:36.8%"></i></div><strong>36.8%</strong></li><li><span>复杂海洋背景</span><div class="bar" aria-hidden="true"><i style="--value:45.3%"></i></div><strong>45.3%</strong></li></ul></figure>
+<p>结合混淆矩阵、PR 曲线和特征图检查下降因素，比较 YOLO 与 DETR 是否存在同类问题，并用控制变量实验区分数据、表示、匹配或训练因素。</p>
+<ul class="link-set"><li><a href="https://github.com/dbolya/tide">TIDE</a></li><li><a href="https://github.com/voxel51/fiftyone">FiftyOne</a></li></ul>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>一份局限性分析报告，包含量化结果、典型失败样例、可能原因和后续研究问题。</p></aside></section>
+<section class="chapter" id="method" aria-labelledby="title-method"><h2 id="title-method">从失败现象到研究方法</h2><p>从可复现的失败出发，分析原因，提出可证伪的假设，设计最小的针对性改动。注意力、损失与骨干替换可作为检验手段。用相关文献和实验证据说明创新性。</p>
+<div class="detail-grid"><div><h3>小目标细节丢失</h3><p>高分辨率特征或细节增强。</p></div><div><h3>密集目标干扰</h3><p>实例关系建模或匹配策略。</p></div><div><h3>细粒度混淆</h3><p>局部判别性特征或视觉语义对齐。</p></div><div><h3>低对比度与背景误检</h3><p>前景背景对比、多尺度上下文或困难负样本。</p></div><div><h3>泛化与未知类别</h3><p>跨域泛化、域适应与开放词汇学习。</p></div><div><h3>算力限制</h3><p>蒸馏、剪枝或高效特征交互。</p></div></div>
+<h3>教学示例 · 无人机小目标</h3>
+<ol class="body-list"><li>比较 YOLO 和 DETR 的极小目标漏检。用尺度分组和特征可视化检查下采样的影响。</li><li>假设在相近算力下，融合高分辨率细节与高层语义能提升小目标 AP。</li><li>在 VisDrone 和 AI-TOD 对比基线、高输入分辨率对照与尺度感知融合，做消融、分尺度和成本分析。获授权后可补充组内数据。</li></ol>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>明确问题、动机、假设、创新点、方法图与初步结果。</p></aside></section>
+<section class="chapter" id="experiments" aria-labelledby="title-experiments"><h2 id="title-experiments">实验验证与结果分析</h2><p>统一数据划分和评价协议，尽量控制输入尺寸、骨干、预训练与训练策略。速度比较用相同硬件、批大小与计时范围。</p>
+<div class="detail-grid"><div><h3>检测精度</h3><p>报告 Precision、Recall、AP50、AP75、COCO 风格 AP@[.50:.95]、AP_S/M/L 及各类别 AP。旋转框按基准约定计算 IoU。</p></div><div><h3>资源开销</h3><p>报告参数量、FLOPs、显存、延迟与 FPS，并注明分辨率、前后处理是否计时。</p></div></div>
+<ul class="body-list"><li>做基线、对比、消融和参数敏感性分析，检验各项贡献及对设置的依赖。</li><li>补充分尺度、分类别、分场景结果、泛化评估、复杂度、可视化及失败分析。</li><li>用多个随机种子复跑重要实验并报告波动。用验证集选模型，保留失败结果、版本、配置和日志。</li></ul>
+<h3>消融实验 · 教学示例数据</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">基线</th><th scope="col">模块 A</th><th scope="col">模块 B</th><th scope="col">AP (%)</th><th scope="col">AP_S (%)</th><th scope="col">GFLOPs</th></tr></thead><tbody><tr><th scope="row">✓</th><td>—</td><td>—</td><td>35.2</td><td>18.3</td><td>45.2</td></tr><tr><th scope="row">✓</th><td>✓</td><td>—</td><td>36.4</td><td>20.1</td><td>46.5</td></tr><tr><th scope="row">✓</th><td>—</td><td>✓</td><td>36.1</td><td>19.8</td><td>46.0</td></tr><tr><th scope="row">✓</th><td>✓</td><td>✓</td><td>37.3</td><td>21.6</td><td>47.3</td></tr></tbody></table></div>
+<p>用分尺度 AP 检验小目标假设，同时检查其他尺度性能和新增计算开销。</p>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>完整结果表、日志、权重、配置、消融结果、可视化及分析报告。</p></aside></section>
+<section class="chapter" id="writing" aria-labelledby="title-writing"><h2 id="title-writing">论文撰写与投稿</h2><p>在研究过程中积累动机、文献综述、数据集说明和方法图。证据支撑创新点之后，再收束论文结论并确定投稿目标。</p>
+<div class="detail-grid"><div><h3>标题与摘要</h3><p>准确概括问题、方法、贡献与主要结果。</p></div><div><h3>引言与相关工作</h3><p>说明问题的重要性、已有工作的局限和本文贡献。</p></div><div><h3>方法</h3><p>说明架构、核心模块、公式和设计依据。</p></div><div><h3>实验与讨论</h3><p>给出可复现设置、对比、消融、失败案例与适用条件。</p></div><div><h3>结论与参考文献</h3><p>总结有证据的贡献，准确引用文献、数据和代码。</p></div></div>
+<p>可用 Overleaf 写作、Zotero 管理引用、Git 管版本、Matplotlib 绘图，以及 Draw.io 或 PowerPoint 绘制方法图。投稿前核对原始结果、引用、数据披露授权与会刊 AI 使用政策，独立验证 AI 辅助内容。</p>
+<ul class="link-set"><li><a href="https://www.overleaf.com/">Overleaf</a></li><li><a href="https://www.zotero.org/">Zotero</a></li><li><a href="https://scholar.google.com/">Google Scholar</a></li><li><a href="https://arxiv.org/">arXiv</a></li><li><a href="https://openaccess.thecvf.com/">CVF Open Access</a></li><li><a href="https://github.com/">GitHub</a></li></ul></section>
+<section class="chapter" id="timeline" aria-labelledby="title-timeline"><h2 id="title-timeline">建议的 12 个月科研计划</h2><p>按课程、算力与研究进展调整建议计划。前两个月打基础，以可检查的成果结束各阶段，证据充分时再投稿。</p>
+<ol class="milestones"><li><span>第 1–2 个月</span><div><strong>基础学习与论文入门</strong><p>训练并解释一个小模型</p></div></li><li><span>第 3–4 个月</span><div><strong>数据审查、调研与复现</strong><p>综述与基线结果</p></div></li><li><span>第 5 个月</span><div><strong>分析失败，明确问题</strong><p>动机与假设</p></div></li><li><span>第 6–7 个月</span><div><strong>设计、实现与试验</strong><p>可运行的研究方法</p></div></li><li><span>第 8–9 个月</span><div><strong>迭代与全面实验</strong><p>完整实验结果</p></div></li><li><span>第 10–11 个月</span><div><strong>写作、图表与讨论</strong><p>论文初稿</p></div></li><li><span>第 12 个月</span><div><strong>修改与审阅</strong><p>证据充分时投稿</p></div></li></ol>
+<h3>基础学习资源</h3>
+<p>按基础选学课程。练习张量、数据加载、反向传播、训练与评估，再用 PyTorch 在 MNIST 或 CIFAR-10 上训练卷积分类模型。</p>
+<ul class="link-set"><li><a href="https://www.youtube.com/watch?v=jGwO_UgTS7I">Andrew Ng · Stanford</a></li><li><a href="https://www.deeplearning.ai/specializations/machine-learning/">DeepLearning.AI</a></li><li><a href="https://www.youtube.com/watch?v=II4giR4vOOo">MIT 6.S191</a></li><li><a href="https://cs231n.stanford.edu/">Stanford CS231n</a></li><li><a href="https://cs231n.github.io/">CS231n Notes</a></li><li><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html">PyTorch Basics</a></li><li><a href="https://docs.pytorch.org/tutorials/beginner/introyt.html">Introduction to PyTorch</a></li><li><a href="https://docs.pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html">PyTorch 60-Minute Blitz</a></li></ul></section>
+<section class="chapter" id="group" aria-labelledby="title-group"><h2 id="title-group">课题组日常科研实践</h2><p>建议每周读 2–3 篇相关论文并做好记录，安排编程与实验。用 Git 管理版本，用科研日志记录进展、结果、困难与失败。主动与导师、研究生及同学讨论。</p>
+<h3>双周组会准备</h3>
+<ol class="body-list"><li>过去两周学了什么？</li><li>读了哪些论文，有什么收获？</li><li>做了哪些实验，结果如何？</li><li>发现了什么问题，有哪些可能的解释？</li><li>下一阶段的计划是什么？</li></ol>
+<aside class="callout "><strong>研究起步</strong><p>读不懂论文、代码跑不通和实验结果不理想很常见。先理解基线，保留失败证据，提出值得回答的问题，再用系统实验验证。</p></aside></section>
+      </article>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>目标检测科研指南</span></a><div><a href="https://github.com/zhangkao/object-detection-research-guide">GitHub</a><a href="#top">返回顶部</a></div></div></footer>
+</body>
+</html>
