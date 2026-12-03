@@ -44,7 +44,7 @@
         <figure class="hero-media">
           <div class="media-top"><span class="media-indicator"></span>Aerial object detection</div>
           <input class="overlay-toggle" id="show-boxes" type="checkbox" checked>
-          <label class="toggle-label" for="show-boxes">Show boxes</label>
+          <label class="toggle-label" for="show-boxes">Show example boxes</label>
           <div class="scene">
             <img src="harbor.jpg" alt="Synthetic overhead view of a harbor with boats at the docks and vehicles on the quay" width="1536" height="1024" fetchpriority="high">
             <div class="annotations" aria-hidden="true">
@@ -54,7 +54,7 @@
               <span class="bb vehicle"><i>Vehicle</i></span>
             </div>
           </div>
-          <figcaption>Synthetic image · illustrative boxes</figcaption>
+          <figcaption>Synthetic image · Hand-drawn boxes for selected objects</figcaption>
         </figure>
       </div>
     </div>
@@ -151,9 +151,7 @@
               <ul class="toc-sublist">
                 <li><a class="toc-sublink" href="#paper-structure"><span class="toc-number">8.1</span><span>How to write each part of the paper</span></a></li>
                 <li><a class="toc-sublink" href="#writing-tools"><span class="toc-number">8.2</span><span>Learn research writing tools</span></a></li>
-                <li><a class="toc-sublink" href="#submission-checklist"><span class="toc-number">8.3</span><span>Before submission and when responding to reviews</span></a></li>
-                <li><a class="toc-sublink" href="#cvpr-checklist"><span class="toc-number">8.4</span> <span>CVPR submission checklist</span></a></li>
-                <li><a class="toc-sublink" href="#tgrs-checklist"><span class="toc-number">8.5</span> <span>IEEE TGRS submission checklist</span></a></li>
+                <li><a class="toc-sublink" href="#submission-checklist"><span class="toc-number">8.3</span><span>Submission checklists and review responses</span></a></li>
               </ul>
             </details>
           </li>
@@ -178,7 +176,17 @@
               </ul>
             </details>
           </li>
-          <li class="toc-entry"><a class="toc-link" href="#final-advice"><span class="toc-number">11</span><span>Final advice</span></a></li>
+          <li class="toc-entry toc-branch">
+            <a class="toc-link" href="#final-advice"><span class="toc-number">11</span><span>Practical research advice</span></a>
+            <details class="toc-subsections">
+              <summary aria-label="Chapter 11 sections"></summary>
+              <ul class="toc-sublist">
+                <li><a class="toc-sublink" href="#weekly-practice"><span class="toc-number">11.1</span><span>Plan work you can finish in a week</span></a></li>
+                <li><a class="toc-sublink" href="#research-blockers"><span class="toc-number">11.2</span><span>Work through blockers and negative results</span></a></li>
+                <li><a class="toc-sublink" href="#sharing-practice"><span class="toc-number">11.3</span><span>Before submitting or sharing</span></a></li>
+              </ul>
+            </details>
+          </li>
             </ul>
           </details>
         </nav>
@@ -186,45 +194,55 @@
       <article class="chapters" aria-label="Research guide">
         <section class="chapter" id="requirements" aria-labelledby="title-requirements">
 <h2 id="title-requirements">General requirements</h2>
-<p>Learn the full pipeline from data through modeling and evaluation. Use literature, data analysis, and reproduced baselines to find a worthwhile question. Propose your own hypothesis and substantiate the contribution with reproducible evidence.</p>
-
-<aside class="callout">
-<strong>A first goal: make your work verifiable</strong>
-<p>Explain ground truth, predictions, misses, and false alarms on one image. Check whether the pattern holds in aggregate, then save rerunnable commands and outputs. This sequence separates running a model, making a measurement, and supporting a conclusion.</p>
-</aside>
+<p>Aim to complete a research project that someone else can check. Define a question, obtain usable data, establish a baseline, test an explanation with a control, and say when the conclusion applies. For a first project, a small study is enough. A result that goes against your hypothesis is valuable if the experiment lets you interpret it.</p>
+<ul class="body-list">
+  <li><strong>Learn to run a complete evaluation.</strong> Identify ground truth, predictions, misses, and false alarms. Explain a metric using a few images, then check the full set for the pattern.</li>
+  <li><strong>Make each number traceable.</strong> Save the dataset version, splits, configuration, actual command, and output. Follow data and code licenses and share material within the permissions you have.</li>
+  <li><strong>Match claims to evidence.</strong> Use validation data to find problems and choose a model. Reserve test data for final reporting. Distinguish an observation, a possible cause, and a controlled result. Report negative findings, costs, and limitations.</li>
+</ul>
 </section>
 <section class="chapter workflow" id="workflow" aria-labelledby="title-workflow">
           <h2 id="title-workflow">Research workflow</h2>
-          <p>Use reproducible experiments as a starting point. Identify a problem, form a hypothesis, test it, analyze the evidence, and refine. New evidence may send you back to the literature, the data, or the research question.</p>
-          <ol class="steps"><li><a href="#topic"><span>01</span>Choose a topic</a></li><li><a href="#datasets"><span>02</span>Prepare data</a></li><li><a href="#papers"><span>03</span>Review papers</a></li><li><a href="#code"><span>04</span>Reproduce baselines</a></li><li><a href="#failures"><span>05</span>Analyze failures</a></li><li><a href="#method"><span>06</span>Develop a method</a></li><li><a href="#experiments"><span>07</span>Test the hypothesis</a></li><li><a href="#writing"><span>08</span>Write and share</a></li></ol>
-        <h4 id="workflow-checkpoints">What should each stage produce, and when can you move on?</h4>
+<p>Use these eight steps as a working sequence. Start with a feasible question and work on data auditing, pilot runs, and literature review in parallel. Refine the question using the evidence from Step 5. Keep a research log and begin drafting from day one so you can trace decisions later.</p>
+          <ol class="steps">
+            <li><a href="#topic"><span>01</span>Scope a question</a></li>
+            <li><a href="#datasets"><span>02</span>Prepare data</a></li>
+            <li><a href="#papers"><span>03</span>Review the literature</a></li>
+            <li><a href="#code"><span>04</span>Establish a baseline</a></li>
+            <li><a href="#failures"><span>05</span>Diagnose failures</a></li>
+            <li><a href="#method"><span>06</span>Propose a hypothesis and method</a></li>
+            <li><a href="#experiments"><span>07</span>Test and verify</a></li>
+            <li><a href="#writing"><span>08</span>Write and submit</a></li>
+          </ol>
+<h4 id="workflow-checkpoints">What should each stage produce?</h4>
 <ol class="body-list">
-  <li>One-page proposal: name the object, scene, specific failure, data, and compute. Define the smallest feasible experiment before committing to a topic that needs unavailable data.</li>
-  <li>Dataset inventory and baseline: inspect positives, negatives, and edge cases, then run the standard evaluation. Explain the split, prediction errors, and replication gaps before treating the baseline as a reliable reference.</li>
-  <li>Failure analysis and hypothesis: use sliced metrics and real examples to define the problem. Write down at least one competing explanation and a control that could distinguish it.</li>
-  <li>Evidence and paper: lock the evaluation protocol, then run fair comparisons, ablations, and repetitions. Trace each contribution to a result, and state its cost and scope.</li>
+  <li><strong>Initial question and feasibility plan.</strong> Name the scene, object, failure of interest, available data, and time budget. If you can design a small experiment, start checking feasibility.</li>
+  <li><strong>Data inventory and audit notes.</strong> Check task, permissions, classes, coverage, splits, and quality. Split your own collections by source, audit labels, and freeze the version you will use for comparisons.</li>
+  <li><strong>Literature comparison table.</strong> Identify the closest methods, their evaluation protocols, and what they leave open. Begin reading during topic selection and use the review to choose baselines and controls.</li>
+  <li><strong>Reproducible baseline.</strong> Save the data version, code revision, configuration, and output. Explain how the baseline was evaluated and any known differences from the published results.</li>
+  <li><strong>Failure analysis report.</strong> Confirm the pattern on validation data using sliced metrics, counts, and images. Check for missed labels and split issues before narrowing or changing the question.</li>
+  <li><strong>Falsifiable hypothesis and experiment plan.</strong> Write down competing explanations, the smallest change, the main metric, a cost limit, and the result that would change your mind.</li>
+  <li><strong>Results and verification record.</strong> Compare, ablate, and rerun on validation data. After freezing the selected model and protocol, evaluate the test set under its rules. Report benefits, costs, variation, and remaining failures.</li>
+  <li><strong>Traceable report or paper.</strong> Connect each contribution to figures, logs, or source records. Ask a peer to rerun one result, then prepare the work for the venue or degree requirements.</li>
 </ol>
-<aside class="callout"><strong>What if the results contradict your expectations?</strong><p>Return to the earliest check you can repeat. Verify the split, labels, metrics, and replication settings before revising the hypothesis. Keep failed-run notes so you can rule out explanations you already tested.</p></aside>
-
-<aside class="callout">
-<strong>Why have a deliverable at each stage?</strong>
-<p>A data audit prevents label or split problems from looking like model failures. Reproduction gives changes a reliable reference. Error analysis guides the intervention, controlled tests bound the claim, and writing connects the evidence. When evidence is missing, return to the earliest stage you can fix.</p>
-</aside>
+<aside class="callout"><strong>Which step should you revisit?</strong><p>For too little data, return to Steps 1–2 to narrow the scope or find more data. For an inconsistent baseline, return to Step 4 to check versions and evaluation. If a control fails to support the hypothesis, revisit Steps 5–6 and keep the result.</p></aside>
 </section>
         <section class="chapter" id="topic" aria-labelledby="title-topic"><h2 id="title-topic">1 Choose a research question</h2><p>Consider your interests, skills, authorized data, and compute. Narrow the topic to a measurable question. Consider remote sensing, UAV, infrared, coastal, small-object, and open-vocabulary detection.</p>
 <h3 id="research-areas">1.1 Research areas</h3>
 <div class="detail-grid"><div><p class="item-title"><strong>General Object Detection</strong></p><p>Accuracy, efficiency, and robustness</p></div><div><p class="item-title"><strong>Remote Sensing Object Detection</strong></p><p>Large-scale images, oriented objects, and complex backgrounds</p></div><div><p class="item-title"><strong>UAV Object Detection</strong></p><p>Small objects, crowded objects, and viewpoint variations</p></div><div><p class="item-title"><strong>Small Object Detection</strong></p><p>Insufficient features and loss of spatial details</p></div><div><p class="item-title"><strong>Infrared Object Detection</strong></p><p>Low contrast, weak textures, and background interference</p></div><div><p class="item-title"><strong>Coastal and Maritime Object Detection</strong></p><p>Distant objects, wave interference, and challenging weather</p></div><div><p class="item-title"><strong>Fine-Grained Object Detection</strong></p><p>Distinguishing visually similar categories</p></div><div><p class="item-title"><strong>Lightweight Object Detection</strong></p><p>Reduced computational costs and real-time detection</p></div><div><p class="item-title"><strong>Open-Vocabulary Object Detection</strong></p><p>Detecting categories unseen during training</p></div><div><p class="item-title"><strong>Cross-Domain Object Detection</strong></p><p>Generalization across scenes, sensors, and data distributions</p></div><div><p class="item-title"><strong>Multimodal Object Detection</strong></p><p>Fusion of RGB, infrared, and textual information</p></div></div>
 <h3 id="topic-plan">1.2 Research question and deliverable</h3>
-<aside class="callout">
-<strong>How should you compare two candidate topics?</strong>
-<p>Inspect a small batch of examples and baseline predictions on public or authorized data. Describe each candidate by scene, object, failure, and affected metric. Compare practical relevance, data access, baseline availability, and whether you can run one controlled comparison with available time and compute.</p>
-<p>Illustration: narrow “improve UAV detection” to “under a fixed protocol, does resizing account for misses of small pedestrians?” If distance annotations are unavailable, predefine groups by resized pixel area and treat it as a measure of image scale. Audit missing labels before comparing two input sizes on validation data.</p>
-<p>Write down conditions for stopping or reframing the project: too few target examples, an unreproducible baseline, or a signal available only on the test set. An early feasibility check can prevent months of work on a question you cannot test.</p>
+<p>Start with four checks. Does the failure matter to a real task? Can you access data that covers the setting? Is there a reproducible baseline and related work? Can you run one controlled comparison with your time and compute? When one answer is uncertain, narrow the question or run a small feasibility check.</p>
+<aside class="callout"><strong>Worked teaching example · Turn “improve UAV detection” into a one-week question</strong>
+<p>Suppose you start with public VisDrone data and care about pedestrians in overhead images. After looking at a few images, you suspect that small pedestrians are more likely to be missed. In week one, ask one question: does the same detector miss a larger share of pedestrians with shorter boxes in pixels on the same validation set?</p>
+<ol class="body-list">
+  <li><strong>How to start.</strong> Use one working baseline. Group pedestrians by the height of their ground-truth box in the original image, for example under 16 pixels, 16–31 pixels, or at least 32 pixels. These bins are illustrative. Choose boundaries in advance based on the object distribution in an actual study.</li>
+  <li><strong>What to record.</strong> Count labeled, detected, and missed pedestrians in each group. Check missing labels, occlusion, and class consistency, then see whether the gap recurs across sources. Pixel height alone cannot establish distance to the UAV.</li>
+  <li><strong>How to choose the next step.</strong> If the gap repeats across enough samples, ask whether resizing or feature downsampling affects small pedestrians. If there are too few examples or inconsistent labels, improve the data or narrow the question first. Use validation data for the follow-up.</li>
+</ol>
+<p><a href="#failure-slices">See the slice analysis for this example (5.2)</a></p>
 </aside>
-
-<aside class="callout"><strong>Illustrative research question</strong><p>With a fixed data split and input resolution, which UAV objects are most frequently missed? Does the error rate vary with object area in pixels or occlusion?</p></aside>
-<aside class="callout"><strong>Turn a research area into a question</strong><p>Turn “UAV detection” into “Why are distant pedestrians frequently missed at a fixed input resolution?” Ask whether you can identify distance, collect enough examples, and test a baseline. Avoid tackling few-shot, real-time, cross-domain, and tiny-object detection in the same first project.</p></aside>
-<aside class="callout deliverable"><strong>Stage deliverable</strong><p>A one- to two-page proposal covering background, a potential problem, available data and compute, and expected objectives.</p></aside></section>
+<aside class="callout deliverable"><strong>Stage deliverable</strong><p>Write a one- or two-page plan with data and permissions, closest related work, a first validation study, a timeline, and conditions for changing scope. In this example, your week-one deliverables are a validation table by group, a few representative misses, and one decision. For example, “Check occlusion labels before deciding whether to compare two input sizes.”</p></aside>
+</section>
 <section class="chapter" id="datasets" aria-labelledby="title-datasets"><h2 id="title-datasets">2 Collect and audit datasets</h2><p>Read benchmark papers and documentation for construction, class definitions, coverage, annotation protocols, licensing, and limitations. Record the selected versions and splits.</p>
 <h3 id="public-benchmarks">2.1 Public benchmarks and group resources</h3>
 <aside class="callout">
@@ -247,36 +265,32 @@
 </div>
       </div>
 <h3 id="dataset-analysis">2.2 Dataset Analysis</h3>
-<aside class="callout">
-<strong>What should your first data audit produce?</strong>
-<p>Create the inventory and split by source image, video, site, or flight before cropping or augmentation. Count distinct sources, classes, box sizes, object density, and empty images per split. Thousands of frames from one video still represent one sequence, so inspect the number of independent sources too.</p>
-<p>Plot class and size distributions, then randomly inspect images and boxes from common and rare slices. Record the finding, possible impact, and next action. If nighttime pedestrians appear under-labeled, audit them and report counts before deciding whether to collect more, relabel, or narrow the question.</p>
-</aside>
+<aside class="callout"><strong>What should a first data audit produce?</strong><p>For a public benchmark, keep its official split and verify its version and split rules. For collected data, build a manifest grouped by original image, video, site, or flight before cropping or training augmentation. Count independent sources, classes, box sizes, density, and empty images. Thousands of frames from one video still represent one source.</p><p>Plot class and size distributions, then sample validation images and labels across groups. Deliver three columns: finding, likely impact, and next action. If a class is scarce, consider more collection or a narrower question. For missing labels, correct them and record the new version.</p></aside>
 
 <p>Define the unit of analysis first. Count images, sequences, frames, annotated instances, and unique tracks separately. Use the same analysis protocol across splits.</p>
 <ul class="body-list">
   <li><strong>Size and classes.</strong> Count samples, objects, classes and subclasses, rare categories, empty images, and objects per image. For video, report sequence counts, durations, and track lengths.</li>
   <li><strong>Scale and coverage.</strong> Plot box area, edge lengths, and aspect ratios. Document size bins from tiny to large. Compare scenes, illumination, weather, sensors, and resolution.</li>
   <li><strong>Quality and bias.</strong> Review samples by size, scene, and class for blur, noise, low contrast, missed or incorrect labels, box errors, and track ID switches. Record error rates and examples.</li>
-  <li><strong>Splits and leakage.</strong> Group by source image, video sequence, flight, or capture site. Check for near-duplicates and adjacent tiles across splits.</li>
+  <li><strong>Splits and leakage.</strong> Check for near-duplicate images and adjacent tiles across splits. For cross-location generalization, hold out complete locations.</li>
 </ul>
 <p>Save rerunnable analysis scripts and deliver per-split counts, class and size charts, representative failures, and data version records.</p>
-<aside class="callout"><strong>Inspect samples before trusting summaries</strong><p>If small-object AP falls at night, check nighttime sample counts, missing labels, and resolution before blaming the model. Randomly splitting frames from one video can make familiarity with the background look like generalization. Split by source before cropping and augmentation.</p></aside>
+<aside class="callout"><strong>Inspect images before interpreting statistics.</strong><p>Teaching scenario: nighttime pedestrian recall is low. Check pedestrian counts, box sizes, occlusion, and label quality at night. If nighttime pedestrians tend to be smaller, compare day and night within the same size groups before investigating lighting.</p></aside>
 <div class="subsection" id="annotation">
 <h3 id="title-annotation">2.3 Annotate and verify data</h3>
 <aside class="callout">
 <strong>Turn label rules into checkable examples</strong>
 <p>Document positive and negative examples for visible extents, severe occlusion, rotated objects, and ignore regions. Pilot labeling and resolve disagreements, then render exported boxes to check class IDs, coordinates, and angles. Freeze the annotation version before baselines so later metric changes can be traced to either the model or the labels.</p>
 </aside>
-<p class="tag">Illustrative diagrams</p><div class="box-grid">
+<p class="tag">Teaching diagram · Two box types for the same object</p><div class="box-grid">
         <figure><div class="box-demo"><i class="hbb"></i></div><figcaption><strong>HBB</strong> Horizontal box, aligned with the image axes</figcaption></figure>
         <figure><div class="box-demo"><i class="obb"></i></div><figcaption><strong>OBB</strong> Oriented box, aligned with the object</figcaption></figure>
       </div>
+<p>Oriented boxes can better fit elongated, angled objects. They require compatible labels, models, and evaluation. Choose the box type based on the task and benchmark.</p>
 <p>Define class, occlusion, truncation, minimum size, ignore-region, and rotation rules. Pilot a small batch and compare two annotators’ decisions before scaling. Model-assisted pre-labeling can help when followed by human correction and a check for misses.</p>
 <p>Common formats include COCO JSON, YOLO TXT, PASCAL VOC XML, and DOTA. Render a sample after conversion to check coordinates, class IDs, units, and angles.</p>
 <ul class="link-set"><li><a href="https://www.cvat.ai/">CVAT</a></li><li><a href="https://github.com/HumanSignal/labelImg">LabelImg</a></li><li><a href="https://labelstud.io/">Label Studio</a></li><li><a href="https://github.com/vietanhdev/anylabeling">AnyLabeling</a></li></ul>
-<aside class="callout"><strong>Split by source before tiling or augmentation</strong><p>Keep frames from the same video and tiles from the same original image in one split. Tune on the validation set and reserve the independent test set for final evaluation.</p></aside>
-<aside class="callout"><strong>Agree on rules before scaling annotation</strong><p>Use a small set of ambiguous images to document occlusion, truncation, tiny objects, and ignore regions. Have two people label independently, then turn disagreements into concrete examples. When reviewing predictions, look for missing objects. Correcting existing boxes alone copies the model’s omissions into the dataset.</p></aside>
+<aside class="callout"><strong>How do you check completed annotations?</strong><p>Have two people independently label a small batch and incorporate disagreements into the instructions. After model-assisted annotation, explicitly look for omitted objects, including faint ones. Render converted boxes over the source images. Record corrections as a new version and reevaluate relevant baselines on that version.</p></aside>
 <aside class="callout deliverable"><strong>Stage deliverable</strong><p>Dataset inventory, data statistics and plots, annotation samples, QA notes, and format conversion scripts.</p></aside>
 </div>
 </section>
@@ -338,7 +352,7 @@
 </ol>
 <aside class="callout"><strong>How can you tell whether you understood it?</strong><p>Close the paper and explain the problem, method, evidence, and limitations to a peer. Attach a page, figure, or code reference to each judgment. Avoid copying the abstract, memorizing module names, or treating a proposed explanation as a result.</p></aside>
 <ul class="link-set"><li><a href="https://scholar.google.com/">Google Scholar</a></li><li><a href="https://arxiv.org/">arXiv</a></li><li><a href="https://openaccess.thecvf.com/">CVF Open Access</a></li></ul>
-<aside class="callout deliverable"><strong>Stage deliverable</strong><p>Survey 15–30 papers, study 5–10 closely, and produce a literature review and comparison matrix.</p></aside></section>
+<aside class="callout deliverable"><strong>Stage deliverable</strong><p>Build a comparison table with the closest baselines, evaluation rules, and open questions. Start with two or three directly relevant papers and expand the review as needed.</p></aside></section>
 <section class="chapter" id="code" aria-labelledby="title-code"><h2 id="title-code">4 Reproduce open-source baselines</h2><p>Start with Ultralytics YOLO, then compare MMDetection and the DETR family. Trace input processing, feature propagation, matching, loss, backpropagation, postprocessing, and evaluation.</p>
 <h3 id="recommended-code">4.1 Recommended open-source projects</h3>
 <ul class="resources"><li><a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLO</a><span>YOLO training and model modification</span></li><li><a href="https://github.com/open-mmlab/mmdetection">MMDetection</a><span>Reproducing various detection algorithms</span></li><li><a href="https://github.com/open-mmlab/mmrotate">MMRotate</a><span>Oriented object detection</span></li><li><a href="https://github.com/facebookresearch/detectron2">Detectron2</a><span>Two-stage detection and other vision tasks</span></li><li><a href="https://github.com/facebookresearch/detr">DETR</a><span>Transformer-based detection</span></li><li><a href="https://github.com/fundamentalvision/Deformable-DETR">Deformable DETR</a><span>Multi-scale deformable attention</span></li><li><a href="https://github.com/IDEA-Research/DINO">DINO</a><span>Advanced DETR-based detection</span></li><li><a href="https://github.com/lyuwenyu/RT-DETR">RT-DETR</a><span>Real-time Transformer detection</span></li><li><a href="https://github.com/IDEA-Research/GroundingDINO">Grounding DINO</a><span>Open-vocabulary detection</span></li>
@@ -356,7 +370,7 @@
   <li>Trace loading, resizing, cropping, augmentation, and batching. Visualize transformed annotations.</li>
   <li>Train or overfit a few batches to validate loading, gradients, loss, and checkpointing.</li>
   <li>Follow the backbone, feature fusion, matching, regression, optimization, and postprocessing. Sketch tensor shapes.</li>
-  <li>Reproduce the authors’ configuration on the full public benchmark. Record commands, metrics, and deviations.</li>
+  <li>First reevaluate the authors’ public checkpoint and record the command and any difference from the published results. Retrain with the official configuration if you have the compute. State the scope if you reproduce only on a subset.</li>
   <li>Move to group data after approval. Validate labels and splits, then record the internal data version and evaluation.</li>
   <li>Change one architecture, loss, or training choice to test a hypothesis while holding other variables constant.</li>
   <li>Compare AP, error slices, and latency before and after the change. Preserve configs, checkpoints, logs, predictions, and unsuccessful runs.</li>
@@ -367,31 +381,40 @@
 <strong>Debug a reproduction from cheapest to most expensive</strong>
 <p>Visualize labels and predictions and verify class mapping, coordinates, normalization, and evaluator before comparing pretraining, schedule, or versions. If the model cannot learn a tiny batch, diagnose data or training first. Reproduce the unchanged setup before changing one thing at a time.</p>
 </aside>
-<aside class="callout deliverable"><strong>Stage deliverable</strong><p>Train and evaluate two or three representative detectors under a consistent protocol and build reproducible baselines.</p></aside></section>
+<aside class="callout deliverable"><strong>Stage deliverable</strong><p>First establish one reproducible baseline and save its configuration and evaluation. Add representative comparisons as the question and budget warrant. Identify runs you reproduced, evaluations using public weights, and numbers taken from the paper.</p></aside></section>
 <section class="chapter" id="failures" aria-labelledby="title-failures"><h2 id="title-failures">5 Analyze where methods fail</h2><p>Report AP, recall, and sample counts by scenario, class and subclass, object size, and conditions. Match predictions to ground truth and inspect correct detections, misses, background false positives, localization errors, class errors, and duplicates.</p>
 <h3 id="failure-scenarios">5.1 Identify conditions where detectors fail</h3>
 <div class="detail-grid"><div><p class="item-title"><strong>Tiny objects</strong></p><p>Objects only a few pixels across are easy to miss in UAV and satellite imagery.</p></div><div><p class="item-title"><strong>Crowding and occlusion</strong></p><p>Look for merged objects, misses, and duplicate detections.</p></div><div><p class="item-title"><strong>Fine-grained subclasses</strong></p><p>Visually similar aircraft, ship, and vehicle subclasses may be confused.</p></div><div><p class="item-title"><strong>Low contrast</strong></p><p>Weak infrared targets and nighttime objects can blend into the background.</p></div><div><p class="item-title"><strong>Background interference</strong></p><p>Waves, buildings, and clouds may trigger false positives.</p></div><div><p class="item-title"><strong>Oriented localization</strong></p><p>Slice by angle and aspect ratio to diagnose errors from axis-aligned boxes.</p></div></div>
 <h3 id="failure-slices">5.2 Analyze results across slices</h3>
-<figure class="chart"><figcaption><strong>AP50 by scenario</strong><span class="tag">Illustrative · hypothetical data</span></figcaption><ul><li><span>General scenes</span><div class="bar" aria-hidden="true"><i style="--value:85.2%"></i></div><strong>85.2%</strong></li><li><span>Small UAV objects</span><div class="bar" aria-hidden="true"><i style="--value:48.6%"></i></div><strong>48.6%</strong></li><li><span>Crowded objects</span><div class="bar" aria-hidden="true"><i style="--value:53.4%"></i></div><strong>53.4%</strong></li><li><span>Nighttime scenes</span><div class="bar" aria-hidden="true"><i style="--value:42.7%"></i></div><strong>42.7%</strong></li><li><span>Weak infrared objects</span><div class="bar" aria-hidden="true"><i style="--value:36.8%"></i></div><strong>36.8%</strong></li><li><span>Complex maritime scenes</span><div class="bar" aria-hidden="true"><i style="--value:45.3%"></i></div><strong>45.3%</strong></li></ul></figure>
-<p>Use confusion matrices, precision–recall curves, and feature maps to investigate drops. Look for shared errors across YOLO and DETR, then use controlled experiments to distinguish data, representation, matching, and training effects.</p>
+<p>Continue the <a href="#topic-plan">example from 1.2</a>. Suppose the same detector runs on one validation split. Use a fixed confidence threshold and one-to-one matching within the class at IoU ≥ 0.50. Group pedestrians by box height in the original image. Recall here is the number detected divided by the number of labeled pedestrians eligible for evaluation in that group.</p>
+<figure class="chart">
+  <figcaption><strong>Pedestrian recall on one validation split</strong><span class="tag">Teaching example · Hypothetical data</span></figcaption>
+  <ul>
+    <li><span>Under 16 pixels</span><div class="bar" aria-hidden="true"><i style="--value:40%"></i></div><strong>40%</strong></li>
+    <li><span>16–31 pixels</span><div class="bar" aria-hidden="true"><i style="--value:70%"></i></div><strong>70%</strong></li>
+    <li><span>At least 32 pixels</span><div class="bar" aria-hidden="true"><i style="--value:80%"></i></div><strong>80%</strong></li>
+  </ul>
+</figure>
+<p>Suppose each group contains 30 annotated pedestrian instances. In the smallest group, 12 were detected and 18 were missed, for 40% recall. In the largest group, 24 were detected, for 80% recall. Check whether misses cluster in a particular source, heavily occluded scenes, or difficult annotations before choosing an explanation to test.</p>
+<p>This figure shows recall at one confidence threshold. Use precision–recall curves and AP when comparing performance over confidence thresholds. In a real report, include image counts, instance counts, and the sampling method for each group.</p>
 
 <h4 id="failure-questions">Questions to investigate next</h4>
 <ol class="body-list">
-  <li>Why does performance drop in a specific condition? Check sample counts, class composition, and annotation rules before comparing the groups.</li>
+  <li>Why are the smallest pedestrians missed more often? Check sources, occlusion, box labels, and confidence. If the gap comes from a few images, audit more examples first.</li>
   <li>Which classes or subclasses are missed, spuriously detected, or confused? Report counts with error rates, then audit missing labels and similar classes.</li>
   <li>Does the drop track size, resolution, occlusion, weather, or background? Compare objects of similar class and size, or hold the scene fixed and vary one factor.</li>
   <li>Does the failure come from data quality, features, matching, training, or postprocessing? Audit labels and thresholds first, then test one factor to distinguish competing explanations.</li>
   <li>Do different algorithms make the same mistakes? Use the same splits and evaluator for YOLO and DETR, then separate shared from model-specific failures.</li>
   <li>What evidence would make me change my mind? Write down a counterexample, a follow-up slice, and plausible run-to-run variation. Treat one observed correlation as a lead for testing.</li>
 </ol>
-<aside class="callout"><strong>What should you avoid when reading the chart?</strong><p>The chart uses hypothetical AP50 values. In your own experiments, avoid picking only the worst scenario or the cleanest images. Define slices in advance and report their sizes to distinguish stable differences from noise.</p></aside>
+<aside class="callout"><strong>What can you infer from this figure?</strong><p>The hypothetical values show how to read the comparison. When you observe a size gap in real data, treat it as a lead. Define groups in advance, report counts, and keep representative successes and failures.</p></aside>
 
 <aside class="callout">
 <strong>Read examples alongside their denominators</strong>
 <p>Sample successes, failures, and edge cases from the same validation split. Tag class, size, weather, or occlusion and report image and instance counts. Prioritize patterns seen repeatedly. If a gap disappears under another split or threshold, record it as a lead that needs testing.</p>
 </aside>
 <h3 id="failure-taxonomy">5.3 Conduct systematic error analysis</h3>
-<p>Fix class matching, IoU, and confidence thresholds. Mark ground truth and predicted boxes. Log misses, duplicates, background false positives, localization errors, and class errors. Audit suspected missing labels and save representative examples.</p>
+<p>For image-by-image diagnosis, follow the benchmark’s category and ignore-region rules. Set IoU, confidence, and matching rules. Identify correct matches and missed ground-truth objects, then classify erroneous predictions consistently as duplicates, background false positives, localization errors, or class errors. When reporting AP, use the official evaluator’s ranking of confidence scores. Send suspected missed labels for manual review.</p>
 <ul class="link-set"><li><a href="https://github.com/dbolya/tide">TIDE</a></li><li><a href="https://github.com/voxel51/fiftyone">FiftyOne</a></li></ul>
 <aside class="callout deliverable"><strong>Stage deliverable</strong><p>An error analysis report with quantitative results, representative failures, possible causes, and follow-up research questions.</p></aside></section>
 <section class="chapter" id="method" aria-labelledby="title-method"><h2 id="title-method">6 Develop a research method</h2><h3 id="research-hypothesis">6.1 Formulate a testable research question</h3>
@@ -399,7 +422,7 @@
 <h4 id="hypothesis-steps">A practical sequence for developing a method</h4>
 <ol class="body-list">
   <li>Define the problem with a reproducible result: identify the baseline, data, affected slice, and error.</li>
-  <li>Write down at least two candidate causes. Use sliced metrics, error examples, and inexpensive experiments to rule them out.</li>
+  <li>Write down at least two candidate causes. Use sliced metrics and error examples to design a low-cost test that distinguishes the explanations.</li>
   <li>Make the hypothesis falsifiable. If the mechanism is real, which metric should improve, at what maximum cost, and what result would challenge it?</li>
   <li>Design the smallest change and its controls. Hold input and training settings fixed so the intervention, baseline, and a simple alternative answer the same question.</li>
   <li>Iterate from the evidence. Replicate key results, check limitations, then decide whether to continue, narrow, or drop the hypothesis.</li>
@@ -418,16 +441,16 @@
 <p>If downsampling may remove small-object details, first compare increased input resolution, simple feature fusion, and the original baseline under fair settings. If a simple control explains the gain, report that finding. A more complex module is warranted when those controls leave a gap.</p>
 </aside>
 <h3 id="uav-example">6.3 Worked example · Small UAV objects</h3>
-<p>This is an illustrative research plan. The observation and hypothesis are to be tested. Use the resulting evidence to decide whether the proposed explanation holds.</p>
+<p>This plan continues <a href="#topic-plan">topic selection in 1.2</a> and <a href="#failure-slices">diagnosis in 5.2</a>. The observations and hypotheses in this teaching example are starting points for testing on real data.</p>
 <ol class="body-list">
-  <li><strong>Identify the problem.</strong> Reproduce YOLO and DETR baselines with a shared evaluator. Use benchmark size groups on VisDrone or AI-TOD validation data. Record misses, counts, and examples to identify the most stable affected sizes, classes, and scenes.</li>
-  <li><strong>Investigate causes.</strong> Check missing labels, coordinate transforms, and box sizes after resizing. Compare feature resolutions, occlusion slices, and a higher-input-resolution run to distinguish downsampling from contrast, occlusion, and annotation effects.</li>
-  <li><strong>Form a hypothesis.</strong> Holding input size, training budget, and evaluator fixed, fusing shallow high-resolution details with higher-level semantics will reduce misses in the specified small-object slice and improve AP_S at acceptable latency. Define evidence that would count against it.</li>
-  <li><strong>Design the method.</strong> Implement simple shallow feature fusion first, then test whether scale-aware weights add value. Sketch inputs, features, and outputs, separating the high-resolution branch and fusion choice from other settings.</li>
-  <li><strong>Test it.</strong> Compare the baseline, higher-resolution inputs, simple fusion, and the full method. Repeat across seeds when feasible and test on an independent benchmark. Report AP_S, other sizes, misses, GFLOPs, latency, and memory. Use group data after approval.</li>
-  <li><strong>Turn evidence into a research output.</strong> Keep an auditable record of the observation, evidence, method diagram, ablations, and remaining failures. Narrow the conclusion or revise the hypothesis if gains come from input size, fall within run variability, or hurt other scales. Frame a paper contribution only when the evidence supports it.</li>
+  <li><strong>Confirm the pattern.</strong> Get one baseline to run on the public validation set, then check another detector if your budget allows. Keep the same matching rules and height groups. Record detections, misses, instance counts, and where examples came from.</li>
+  <li><strong>List competing explanations.</strong> Resizing can leave small boxes with few pixels. Occlusion, low contrast, or missing labels may produce a similar pattern. Audit the ground truth and compare scenes with similar occlusion. As a pilot, run the same checkpoint at two inference sizes and record false positives and latency. The result measures sensitivity to that setting.</li>
+  <li><strong>Write a hypothesis.</strong> At a fixed input size and training budget, a higher-resolution feature level may help detect more pedestrians in the predefined small group within an acceptable latency. Specify the main metric and latency limit in advance. Revisit the hypothesis if the improvement repeatedly disappears or exceeds your cost target.</li>
+  <li><strong>Build a simple prototype.</strong> Add a shallow, higher-resolution feature level at the fixed input size and start with simple fusion. If you want to study scale-aware fusion, make it a second change you can switch on or off.</li>
+  <li><strong>Test and report trade-offs.</strong> Compare the original baseline, a larger input, and feature changes under a shared training and evaluation protocol. Separate the two feature changes with the <a href="#ablation-example">ablation in 7.3</a>. Report slice recall, false positives, benchmark AP, other sizes, cost, and run-to-run variation. Check label and evaluation compatibility before switching datasets.</li>
+  <li><strong>Draw conclusions from the evidence.</strong> If increasing input size works just as well, discuss the cost trade-off. If gains disappear, retain the negative result and revisit your explanation. Freeze the model and protocol before reporting test results.</li>
 </ol>
-<aside class="callout deliverable"><strong>Stage deliverable</strong><p>A clear question, motivation, hypothesis, contributions, method diagram, and pilot results.</p></aside></section>
+<aside class="callout deliverable"><strong>Stage deliverable</strong><p>A clear question, motivation, falsifiable hypothesis, minimal control, prototype diagram, and pilot results. Finalize the contributions using the evidence from Chapter 7.</p></aside></section>
 <section class="chapter" id="experiments" aria-labelledby="title-experiments"><h2 id="title-experiments">7 Validate and analyze results</h2><p>Use consistent splits and evaluation protocols. Match input resolution, backbone, pretraining, and training strategy where possible. Compare speed using the same hardware, batch size, and timing scope.</p>
 <p>Before scheduling runs, write down a claim, a primary metric, and a result that would challenge it. A small-object method needs evidence at the target scale. Overall AP and speed reveal effects on other sizes and deployment budgets.</p>
 
@@ -435,7 +458,7 @@
 <ul class="body-list">
   <li><strong>IoU, precision, and recall.</strong> IoU measures overlap between predicted and ground-truth boxes. Under the benchmark's matching rules, precision is the share of predictions that are correct and recall is the share of true objects recovered. State the score and matching thresholds for a single operating point.</li>
   <li><strong>AP50, AP75, and COCO AP.</strong> AP summarizes precision and recall across confidence levels. AP75 uses a stricter IoU requirement than AP50, exposing localization errors. COCO-style AP averages over ten IoU thresholds from 0.50 to 0.95 and aggregates categories per evaluator rules.</li>
-  <li><strong>Slices and task differences.</strong> Report AP_S, AP_M, AP_L, per-class AP, slice definitions, and sample counts. For oriented boxes use the benchmark's rotated IoU. For infrared multi-object tracking, also consider track metrics such as HOTA and IDF1.</li>
+  <li><strong>Slices and task differences.</strong> When the benchmark provides AP_S, AP_M, and AP_L, give the size definitions and report the applicable metrics. Separately document recall, false positives, definitions, and counts for custom groups. For oriented boxes use the benchmark's rotated IoU. For infrared multi-object tracking, also consider track metrics such as HOTA and IDF1.</li>
   <li><strong>Compute cost.</strong> Report parameters, FLOPs, peak memory, latency, and FPS at a stated input size. Document the hardware, batch size, numerical precision, warmup, and timing scope. Throughput measures images per second and latency measures time per request.</li>
 </ul>
 <ul class="link-set"><li><a href="https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py">COCO reference evaluation</a></li><li><a href="https://github.com/JonathonLuiten/TrackEval">TrackEval</a></li></ul>
@@ -455,12 +478,13 @@
   <li><strong>Visualization and failures.</strong> Define how you sample successes, failures, and edge cases. Compare ground truth and predictions from different models on the same images to show exactly what changed.</li>
 </ol>
 <h3 id="ablation-example">7.3 Example ablation · Hypothetical data</h3>
-<div class="table-wrap"><table><thead><tr><th scope="col">Baseline</th><th scope="col">Module A</th><th scope="col">Module B</th><th scope="col">AP (%)</th><th scope="col">AP_S (%)</th><th scope="col">GFLOPs</th></tr></thead><tbody><tr><th scope="row">✓</th><td>—</td><td>—</td><td>35.2</td><td>18.3</td><td>45.2</td></tr><tr><th scope="row">✓</th><td>✓</td><td>—</td><td>36.4</td><td>20.1</td><td>46.5</td></tr><tr><th scope="row">✓</th><td>—</td><td>✓</td><td>36.1</td><td>19.8</td><td>46.0</td></tr><tr><th scope="row">✓</th><td>✓</td><td>✓</td><td>37.3</td><td>21.6</td><td>47.3</td></tr></tbody></table></div>
-<p>Identify the reference first. Adding A raises AP from 35.2 to 36.4 (+1.2 percentage points) and AP_S from 18.3 to 20.1 (+1.8 points), at 1.3 additional GFLOPs. Compare A, B, and A+B to see whether combining them is worth the cost.</p>
-<aside class="callout"><strong>What can these numbers support?</strong><p>These are teaching values. In real runs, check other sizes, run-to-run variation, and remaining failure cases. If you also raised input resolution, gains may come from extra pixels. Isolate the variables before interpreting the improvement.</p></aside>
+<p>These are hypothetical results. Continuing <a href="#uav-example">6.3</a>, A adds a high-resolution feature level. B replaces existing multi-scale fusion with scale-aware fusion, which also works with the original levels. All four runs share the split, input size, training budget, and evaluator. AP_S uses that evaluator’s definition of small objects.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Setup</th><th scope="col">Module A</th><th scope="col">Module B</th><th scope="col">AP (%)</th><th scope="col">AP<sub>S</sub> (%)</th><th scope="col">GFLOPs</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td>—</td><td>—</td><td>35.2</td><td>18.3</td><td>45.2</td></tr><tr><th scope="row">A only</th><td>✓</td><td>—</td><td>36.4</td><td>20.1</td><td>46.5</td></tr><tr><th scope="row">B only</th><td>—</td><td>✓</td><td>36.1</td><td>19.8</td><td>46.0</td></tr><tr><th scope="row">A+B</th><td>✓</td><td>✓</td><td>37.3</td><td>21.6</td><td>47.3</td></tr></tbody></table></div>
+<p>First compare “A only” with the baseline. AP_S rises from 18.3% to 20.1%, a gain of 1.8 percentage points, for 1.3 more GFLOPs. Next compare “A+B” with “A only” to estimate the extra benefit and cost of B when A is already present. If your question is about small pedestrians, also check the sliced recall and false positives from 5.2.</p>
+<aside class="callout"><strong>What can these numbers support?</strong><p>The hypothetical table shows how to compare runs. Real studies need repeated runs, comparable settings that isolate both changes, and direct latency measurements. GFLOPs describe computation. Hardware and implementation also affect speed.</p></aside>
 <h3 id="reproducibility">7.4 Ensure fairness and reproducibility</h3>
 <ol class="body-list">
-  <li><strong>Freeze evaluation.</strong> Save split manifests, dataset version, class mapping, ignore rules, evaluator, and primary metric. Use validation for selection and hold out the test split for the final report.</li>
+  <li><strong>Freeze evaluation.</strong> Save split manifests, dataset version, class mapping, ignore rules, evaluator, and primary metric. Fit on training data, use validation data to tune and choose comparisons, and follow the benchmark rules for final test reporting. If test results inform further tuning, use a fresh independent evaluation to test the revised claim.</li>
   <li><strong>Control conditions.</strong> Match backbone, inputs, pretraining, augmentation, and training budget. List mismatches in the table and add controls where needed.</li>
   <li><strong>Measure timing consistently.</strong> Fix device, runtime, precision, batch size, and warmup. Document whether pre- and postprocessing are included and how latency is summarized.</li>
   <li><strong>Explain variation.</strong> If budget permits, rerun key comparisons with matched seeds and report means and spread. Disclose the limitation when only one run is feasible.</li>
@@ -527,18 +551,18 @@
 </ul>
 
 <ul class="link-set"><li><a href="https://www.overleaf.com/">Overleaf</a></li><li><a href="https://www.zotero.org/">Zotero</a></li><li><a href="https://scholar.google.com/">Google Scholar</a></li><li><a href="https://arxiv.org/">arXiv</a></li><li><a href="https://openaccess.thecvf.com/">CVF Open Access</a></li><li><a href="https://github.com/">GitHub</a></li></ul>
-<h3 id="submission-checklist">8.3 Before submission and when responding to reviews</h3>
+<h3 id="submission-checklist">8.3 Submission checklists and review responses</h3>
 <ol class="body-list">
   <li>Ask a peer to restate the problem, contribution, strongest evidence, and scope. If their reading differs from yours, revise the argument before polishing sentences.</li>
   <li>Trace each claim to its raw data, run ID, figure, statistics, and citations. Verify that the replication package contains environment details, commands, configs, and materials permitted for sharing.</li>
   <li>Confirm author order, funding, data use, and disclosures with collaborators. Inspect readability, cross-references, supplementary files, versions, and metadata in the PDF and submission preview.</li>
   <li>For each review comment, record the concern, direct answer, evidence, and revision location. Separate new evidence from revised wording and narrow claims you cannot validate.</li>
 </ol>
-<ul class="link-set"><li><a href="https://neurips.cc/public/guides/PaperChecklist">NeurIPS paper checklist (reference)</a></li></ul>
+<ul class="link-set"><li><a href="#cvpr-checklist">CVPR submission checklist</a></li><li><a href="#tgrs-checklist">IEEE TGRS submission checklist</a></li></ul>
 <aside class="callout"><strong>When should you do more work first?</strong><p>When key controls are missing, results cannot be reproduced, or gains fall within random variation, run the needed checks or narrow your claims.</p></aside>
 
-<h3 id="cvpr-checklist">8.4 CVPR submission checklist</h3>
-<p>This example uses the CVPR 2027 main-track author guidelines, checked December 3, 2026. Follow the official instructions for your submission year and track.</p>
+<h4 id="cvpr-checklist">CVPR submission checklist</h4>
+<p>This example uses the CVPR 2027 main-track author guidelines, checked December 4, 2026. Follow the official instructions for your submission year and track.</p>
 <ul class="body-list">
   <li><strong>Template and length.</strong> For the CVPR 2027 main track, use its official submission template. The main text, including figures and tables, is limited to eight pages. Extra pages for only references and the required LLM statement are allowed.</li>
   <li><strong>Double-blind review and links.</strong> Audit the PDF, acknowledgments, project links, code, video, and metadata for identifying information. Put essential evidence in the main paper and follow the year’s rules on anonymous self-citation and external links. Avoid simultaneous submissions of substantially similar work and disclose related work as required.</li>
@@ -547,13 +571,13 @@
 </ul>
 <ul class="link-set"><li><a href="https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines">CVPR 2027 official author guidelines</a></li><li><a href="https://cvpr.thecvf.com/Conferences/2027/Dates">CVPR 2027 official deadlines</a></li></ul>
 
-<h3 id="tgrs-checklist">8.5 IEEE TGRS submission checklist</h3>
-<p>This example uses the IEEE Transactions on Geoscience and Remote Sensing author instructions, checked December 3, 2026. Recheck the journal page and submission portal before finalizing.</p>
+<h4 id="tgrs-checklist">IEEE TGRS submission checklist</h4>
+<p>This example uses the IEEE Transactions on Geoscience and Remote Sensing author instructions, checked December 4, 2026. Recheck the journal page and submission portal before finalizing.</p>
 <ul class="body-list">
   <li><strong>Scope and evidence.</strong> Explain how remote-sensing or geoscience observation conditions create the difficulty and how the method advances processing or interpretation. Use sensors, settings, spatial resolution, or site splits to bound the result.</li>
   <li><strong>Manuscript and submission.</strong> Submit an English PDF in IEEE double-column, single-spaced format, including revisions. TGRS uses single-anonymous review. Verify authors, affiliations, contact information, and ORCIDs. Use the official author portal and prepare attachments as instructed.</li>
   <li><strong>Experimental completeness and figures.</strong> Report acquisition conditions, evaluation protocol, repetitions, and failures. Use IEEE references and index terms, and write a self-contained abstract. Number and cite all figures and tables in the text, with standalone captions and axis labels.</li>
-  <li><strong>Originality, AI, and publication costs.</strong> Disclose overlapping work or earlier versions to the editor. Follow IEEE policy by identifying the AI tool, affected sections, and extent of generated content in the acknowledgments. Check traditional or open-access options and overlength charges separately.</li>
+  <li><strong>Originality, AI, and publication costs.</strong> Disclose overlapping work or earlier versions to the editor and check the originality and concurrent submission policies. In the acknowledgments, identify any tools used to generate content, the affected sections, and the extent of use. IEEE recommends disclosure for editing or grammar enhancement alone. Check publication options and overlength charges.</li>
 </ul>
 <ul class="link-set"><li><a href="https://www.grss-ieee.org/publications/author-resources/tgrs-information-for-authors/">TGRS information for authors</a></li><li><a href="https://www.grss-ieee.org/publications/author-resources/tgrs-peer-review/">TGRS peer review</a></li><li><a href="https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-the-text-of-your-article/structure-your-article/">IEEE article structure</a></li><li><a href="https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/">IEEE submission and AI disclosure policies</a></li></ul>
 </section>
@@ -592,16 +616,37 @@
 <p>Before the meeting, write down one decision you need help with and attach a traceable figure or table. Afterward, log the next run, owner, due date, and stopping rule. Start the next meeting with evidence from that decision before adding tasks.</p>
 </aside>
 <h3 id="group-log-example">10.3 A weekly update you can reuse</h3>
-<aside class="callout"><strong>Illustrative example</strong><p>Goal: check whether resizing contributes to missed tiny objects. Evidence: size statistics, predictions for the same validation images at two inputs, and run IDs. Interpretation: audit missing labels first. Next: compare AP_S, counts, and latency at two resolutions with training settings held fixed.</p></aside>
+<aside class="callout"><strong>Teaching example · Weekly update on UAV pedestrian errors</strong>
+<ul class="body-list">
+  <li><strong>Goal.</strong> Check whether smaller pedestrians are missed more often at a fixed operating point.</li>
+  <li><strong>Evidence.</strong> In the hypothetical validation sample, 12 of 30 annotated instances under 16 pixels and 24 of 30 at least 32 pixels tall were detected. The images, configuration, and predictions are tied to run R01 (example ID).</li>
+  <li><strong>Interpretation.</strong> Check missing labels, occlusion, and whether images come from nearby frames. The cause of the gap still needs testing.</li>
+  <li><strong>Next step.</strong> Audit errors in both groups first. If the gap remains, compare two inference input sizes with the same checkpoint and record recall by group, false positives, and latency.</li>
+</ul>
+</aside>
 <aside class="callout"><strong>Practices to avoid</strong><p>Avoid reporting only reading or run counts or presenting only successes. Explain what the evidence answers and what remains uncertain. Raise progress-blocking issues early.</p></aside>
 </section><section class="chapter" id="final-advice" aria-labelledby="title-final-advice">
-<h2 id="title-final-advice">11 Final advice</h2>
-<p>Build your foundations, then use independent thinking and systematic experiments to explain a worthwhile problem. Bring minimal examples, logs, and attempted fixes to discussions with mentors or peers. Balance coursework and research as you build evidence for a paper or thesis.</p>
-
-<aside class="callout">
-<strong>What can you achieve in week one?</strong>
-<p>Choose a question with accessible data, inspect representative images, run a pretrained detector, and save correct and incorrect predictions. End by writing one question the next experiment can answer. A clear, verifiable note is a useful first-week outcome.</p>
-</aside>
+<h2 id="title-final-advice">11 Practical research advice</h2>
+<p>Plan each week around one deliverable, one question to check, and a short review. These habits work for course projects, capstones, and first research projects.</p>
+<h3 id="weekly-practice">11.1 Plan work you can finish in a week</h3>
+<ul class="body-list">
+  <li><strong>Address one major uncertainty at a time.</strong> For instance, spend this week finding out whether the miss rate is higher among smaller pedestrian boxes. Use one figure or table to answer that question, then decide whether to change the model.</li>
+  <li><strong>Budget time and set stopping points.</strong> Use a short run to check data loading, memory, and outputs. Set a time limit and checkpoints for long runs so you can try to resume after a failure. Leave time for reruns, writing, and coauthor review.</li>
+  <li><strong>Make records easy to find.</strong> Use run IDs to connect questions, code revisions, configurations, data versions, and figures. A reader should be able to trace a result back to its original run.</li>
+</ul>
+<h3 id="research-blockers">11.2 Work through blockers and negative results</h3>
+<ul class="body-list">
+  <li><strong>Minimize the problem before asking for help.</strong> Bring one runnable command, a problem image, or a short log. Describe what you expected, what happened, and what you already tried so your mentor or peer can reproduce it.</li>
+  <li><strong>Make negative results useful.</strong> Record which comparison failed to improve, under what conditions, and which explanations now seem less likely. If the cause remains unclear, write down the cheapest next check.</li>
+  <li><strong>Decide when to narrow scope.</strong> If several cycles are blocked by too few independent samples, missing permissions, or limited compute, review the project with your advisor. One public dataset, class, or failure mode may be enough to move forward.</li>
+</ul>
+<h3 id="sharing-practice">11.3 Before submitting or sharing</h3>
+<ul class="body-list">
+  <li><strong>Ask a peer to check one result independently.</strong> Have someone rerun a result from your notes or explain your claim using only its figure. Fix missing commands, hidden assumptions, or unclear metrics first.</li>
+  <li><strong>Check permissions and contributions at the source.</strong> Credit datasets, implementations, and pretrained weights. Agree on contributions and authorship with collaborators. Check permissions for data, examples, code, and weights before releasing them or sending them to an external service.</li>
+  <li><strong>Write a brief retrospective.</strong> Summarize the most reliable finding, explanations still to test, and materials the next student can use to continue the work.</li>
+</ul>
+<aside class="callout"><strong>What can you finish in week one?</strong><p>Run one pretrained detector on public data and save a correct detection, a miss, and a false alarm. Record the data source and command. Write down one question you want to check next week.</p></aside>
 </section>
 
       </article>

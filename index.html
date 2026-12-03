@@ -44,7 +44,7 @@
         <figure class="hero-media">
           <div class="media-top"><span class="media-indicator"></span>航拍目标检测示意</div>
           <input class="overlay-toggle" id="show-boxes" type="checkbox" checked>
-          <label class="toggle-label" for="show-boxes">显示标注框</label>
+          <label class="toggle-label" for="show-boxes">显示示意框</label>
           <div class="scene">
             <img src="harbor.jpg" alt="合成的港口俯视图，码头旁有多艘船，岸上有车辆" width="1536" height="1024" fetchpriority="high">
             <div class="annotations" aria-hidden="true">
@@ -54,7 +54,7 @@
               <span class="bb vehicle"><i>车辆</i></span>
             </div>
           </div>
-          <figcaption>合成图像 · 手工示意框</figcaption>
+          <figcaption>合成图像 · 部分目标的手工示意框</figcaption>
         </figure>
       </div>
     </div>
@@ -151,9 +151,7 @@
               <ul class="toc-sublist">
                 <li><a class="toc-sublink" href="#paper-structure"><span class="toc-number">8.1</span><span>各部分的写作思路与注意事项</span></a></li>
                 <li><a class="toc-sublink" href="#writing-tools"><span class="toc-number">8.2</span><span>学习科研写作工具</span></a></li>
-                <li><a class="toc-sublink" href="#submission-checklist"><span class="toc-number">8.3</span><span>投稿前检查与审稿回应</span></a></li>
-                <li><a class="toc-sublink" href="#cvpr-checklist"><span class="toc-number">8.4</span> <span>CVPR 投稿检查清单</span></a></li>
-                <li><a class="toc-sublink" href="#tgrs-checklist"><span class="toc-number">8.5</span> <span>IEEE TGRS 投稿检查清单</span></a></li>
+                <li><a class="toc-sublink" href="#submission-checklist"><span class="toc-number">8.3</span><span>投稿检查清单与审稿回应</span></a></li>
               </ul>
             </details>
           </li>
@@ -178,7 +176,17 @@
               </ul>
             </details>
           </li>
-          <li class="toc-entry"><a class="toc-link" href="#final-advice"><span class="toc-number">11</span><span>最后的建议</span></a></li>
+          <li class="toc-entry toc-branch">
+            <a class="toc-link" href="#final-advice"><span class="toc-number">11</span><span>常用科研建议</span></a>
+            <details class="toc-subsections">
+              <summary aria-label="第 11 章小节"></summary>
+              <ul class="toc-sublist">
+                <li><a class="toc-sublink" href="#weekly-practice"><span class="toc-number">11.1</span><span>把任务拆到一周内能完成</span></a></li>
+                <li><a class="toc-sublink" href="#research-blockers"><span class="toc-number">11.2</span><span>遇到卡点或负结果时</span></a></li>
+                <li><a class="toc-sublink" href="#sharing-practice"><span class="toc-number">11.3</span><span>提交或分享前</span></a></li>
+              </ul>
+            </details>
+          </li>
             </ul>
           </details>
         </nav>
@@ -186,45 +194,55 @@
       <article class="chapters" aria-label="指南正文">
         <section class="chapter" id="requirements" aria-labelledby="title-requirements">
 <h2 id="title-requirements">总体要求</h2>
-<p>掌握数据、模型与评估的完整链路。通过阅读文献、分析数据和复现基线，找出一个值得回答的问题，提出自己的假设，并用可复现的实验说明研究贡献。</p>
-
-<aside class="callout">
-<strong>新手的第一个目标：让别人能复核</strong>
-<p>先用一张图讲清真值、预测、漏检和误检，再用一组指标确认现象是否普遍。最后保存能复跑的命令与结果。按这个顺序练习，能区分「模型跑起来了」「实验测到了什么」和「证据支持了哪条结论」。</p>
-</aside>
+<p>目标是独立完成一条可复核的研究链路：明确问题，取得可用数据，建立基线，用对照实验检验解释，并写清结论适用于什么条件。入门阶段可以只完成一个小规模研究，发现假设不成立也有价值，只要实验能解释这项结果意味着什么。</p>
+<ul class="body-list">
+  <li><strong>先会做一次完整评估。</strong> 看懂真值、预测、漏检和误检。能从几张图解释一个指标，再用整组数据检查现象是否普遍。</li>
+  <li><strong>让每个数字有来处。</strong> 保留数据版本、划分、配置、实际运行命令和结果。遵守数据与代码许可，按授权范围保存和共享材料。</li>
+  <li><strong>让结论与证据匹配。</strong> 用验证集找问题和选方案，把测试集留作最终报告。区分观察、可能原因与受控实验结果，同时交代负结果、成本和适用范围。</li>
+</ul>
 </section>
 <section class="chapter workflow" id="workflow" aria-labelledby="title-workflow">
           <h2 id="title-workflow">整体科研流程</h2>
-          <p>把可复现的实验当作研究的起点。发现问题、提出假设、验证、分析、改进，反复迭代。新证据可能让你回到文献、重审数据，或改写研究问题。</p>
-          <ol class="steps"><li><a href="#topic"><span>01</span>确定问题</a></li><li><a href="#datasets"><span>02</span>准备数据</a></li><li><a href="#papers"><span>03</span>调研论文</a></li><li><a href="#code"><span>04</span>复现基线</a></li><li><a href="#failures"><span>05</span>诊断失败</a></li><li><a href="#method"><span>06</span>提出方法</a></li><li><a href="#experiments"><span>07</span>验证假设</a></li><li><a href="#writing"><span>08</span>写作与分享</a></li></ol>
-        <h4 id="workflow-checkpoints">每一步留下什么，什么时候进入下一步？</h4>
+<p>把下面八步当作推进顺序。选题先定一个可行版本，数据审查、先导实验和文献调研可以并行。到第 5 步再用证据定下正式问题。研究日志与写作从第一天开始，方便发现问题时回溯。</p>
+          <ol class="steps">
+            <li><a href="#topic"><span>01</span>圈定初步问题</a></li>
+            <li><a href="#datasets"><span>02</span>准备数据</a></li>
+            <li><a href="#papers"><span>03</span>查阅文献</a></li>
+            <li><a href="#code"><span>04</span>建立基线</a></li>
+            <li><a href="#failures"><span>05</span>诊断失败</a></li>
+            <li><a href="#method"><span>06</span>提出假设与方法</a></li>
+            <li><a href="#experiments"><span>07</span>验证并复查</a></li>
+            <li><a href="#writing"><span>08</span>写作与投稿</a></li>
+          </ol>
+<h4 id="workflow-checkpoints">每一步要交什么？</h4>
 <ol class="body-list">
-  <li>一页选题计划：写出对象、场景、一个具体失败现象、可用数据和算力。先确定最低可行实验，避免选题依赖暂时拿不到的数据。</li>
-  <li>数据清单与基线：先验正样本、负样本和边界情况，再跑通标准评估。能解释数据划分、预测错误和复现偏差之后，才有稳定的比较起点。</li>
-  <li>失败分析与研究假设：用分组指标和真实样例界定问题，至少写出一个替代解释和一个区分两种解释的对照实验。</li>
-  <li>证据和论文：锁定评测后做公平比较、消融和复跑。每条贡献都对应一个可追溯的结果，同时说明代价和适用范围。</li>
+  <li><strong>初步问题和可行性计划。</strong> 写下场景、对象、值得关注的失败现象、可用数据和时间预算。能设计一个小实验，就可以先去查证。</li>
+  <li><strong>数据清单与初审记录。</strong> 核对任务和许可、类别、样本覆盖、划分与质量。自建数据按来源分组，先审标注，再冻结比较所用版本。</li>
+  <li><strong>文献对照表。</strong> 找出最接近的方法、它们的评测协议和未解决的问题。文献调研从选题时就可以开始，最终应帮助你选择基线和对照。</li>
+  <li><strong>可复跑的基线。</strong> 保存数据、代码版本、配置与结果。至少能解释基线如何评估，以及它与论文结果有哪些可见差异。</li>
+  <li><strong>失败分析报告。</strong> 用验证集上的分组指标、样本量和原图确认现象，排查漏标和划分问题，再决定是否收窄或改题。</li>
+  <li><strong>可证伪的假设与实验计划。</strong> 写下竞争解释、最小改动、主要指标、代价上限和什么结果会让你改主意。</li>
+  <li><strong>结果与复核记录。</strong> 在验证集比较、消融和复跑。冻结选定的模型和协议后按规则评估测试集，报告收益、成本、波动和仍然失败的情况。</li>
+  <li><strong>可追溯的研究报告或论文。</strong> 让每条贡献能追溯到图表、日志或原始记录。请同伴试复跑一项结果，再按目标会刊或毕业设计的要求整理。</li>
 </ol>
-<aside class="callout"><strong>遇到不符合预期的结果怎么办？</strong><p>先回到最早能验证的环节。查数据划分、标注、指标和复现设置，再决定是否修改假设。保留失败日志，下次可以直接排除已检验过的解释。</p></aside>
-
-<aside class="callout">
-<strong>为什么要设阶段交付物？</strong>
-<p>数据审查防止把标注或划分问题当成模型缺陷。复现让后续改动有可靠的参照。失败分析决定要改什么，控制实验决定能声称什么，写作把所有证据串起来。某阶段缺证据时，回到最早可以纠正的环节。</p>
-</aside>
+<aside class="callout"><strong>证据不足时回到哪一步？</strong><p>数据太少，回到第 1–2 步缩题或补数据。基线复跑不一致，回到第 4 步查版本和评测。对照没支持假设，回到第 5–6 步重新解释，保留这次结果。</p></aside>
 </section>
         <section class="chapter" id="topic" aria-labelledby="title-topic"><h2 id="title-topic">1 研究选题</h2><p>结合兴趣、技术基础、已获授权的数据与算力，将宽泛方向缩小为可测量的问题。可优先了解遥感、无人机、红外、海岸、小目标与开放词汇检测。</p>
 <h3 id="research-areas">1.1 可选研究方向</h3>
 <div class="detail-grid"><div><p class="item-title"><strong>通用目标检测</strong></p><p>提高检测精度、效率和鲁棒性</p></div><div><p class="item-title"><strong>遥感图像目标检测</strong></p><p>大尺度图像、旋转目标、复杂背景</p></div><div><p class="item-title"><strong>无人机目标检测</strong></p><p>小目标、密集目标、视角变化</p></div><div><p class="item-title"><strong>小目标检测</strong></p><p>特征信息不足、空间细节丢失</p></div><div><p class="item-title"><strong>红外目标检测</strong></p><p>低对比度、弱纹理、背景干扰</p></div><div><p class="item-title"><strong>海岸与海洋目标检测</strong></p><p>远距离目标、海浪干扰、复杂天气</p></div><div><p class="item-title"><strong>细粒度目标检测</strong></p><p>相似类别之间的区分</p></div><div><p class="item-title"><strong>轻量化目标检测</strong></p><p>降低计算量，实现实时检测</p></div><div><p class="item-title"><strong>开放词汇目标检测</strong></p><p>检测训练阶段未见过的类别</p></div><div><p class="item-title"><strong>跨域目标检测</strong></p><p>不同场景、传感器和数据分布之间的泛化</p></div><div><p class="item-title"><strong>多模态目标检测</strong></p><p>可见光、红外及文本信息融合</p></div></div>
 <h3 id="topic-plan">1.2 选题问题与阶段交付物</h3>
-<aside class="callout">
-<strong>怎样比较两个候选题目？</strong>
-<p>先从公开基准或已授权数据查看几十个样本和基线输出。逐个写清「场景、对象、失败类型、受影响指标」，再按四个条件筛选：问题是否影响真实任务、数据是否可用、是否有可靠基线、能否在已有算力和时间内完成一个对照。</p>
-<p>教学例子：把「提高无人机检测精度」缩成「固定评测协议后，远处小行人的漏检是否主要来自缩放？」若数据没有距离标注，可预先用缩放后的像素面积分组，并明确它只是尺度指标。先核对漏标，再用验证集比较两个输入尺寸。</p>
-<p>选题计划里同时写下停止或改题条件，例如目标组样本太少、基线不可复现，或调整的数据条件只有测试集能提供。先用一两周检验可行性，避免几个月后才发现问题无法验证。</p>
+<p>选题时先判断四件事。现象是否影响实际任务？数据能否获得且覆盖目标场景？有没有可复跑的基线及相关文献？现有时间和算力能否做一次对照？四项里缺一项，就先缩小问题或做低成本检查。</p>
+<aside class="callout"><strong>教学示例 · 把「提高无人机检测精度」变成一周能检查的问题</strong>
+<p>设想你从公开 VisDrone 数据开始，关心无人机俯拍图里的行人。看了几张图后，你怀疑小行人更容易被漏掉。第一周只问一个问题：同一个检测器在同一验证集上，对像素高度较小的行人框，漏检比例是否更高？</p>
+<ol class="body-list">
+  <li><strong>第一步怎么做。</strong> 用一个能跑通的基线，选定原图标注框的高度分组，例如低于 16 像素、16 至 31 像素、至少 32 像素。分组用来教学。真实研究结合目标分布预先确定边界。</li>
+  <li><strong>记录什么。</strong> 每组列出标注、检出和漏检的行人框数量。先核对漏标、遮挡和类别是否一致，再看差距能否在不同来源的图像上重复出现。像素高度无法直接告诉你人与无人机之间的距离。</li>
+  <li><strong>怎样决定下一步。</strong> 如果漏检差距稳定且样本足够，再问缩放或特征下采样是否影响小行人。若样本太少或标注规则不一致，先补数据或缩题。</li>
+</ol>
+<p><a href="#failure-slices">查看同一案例的分组统计（5.2）</a></p>
 </aside>
-
-<aside class="callout"><strong>选题示例</strong><p>在固定数据划分和输入分辨率时，哪些无人机目标最容易漏检？错误是否随目标像素面积或遮挡程度变化？</p></aside>
-<aside class="callout"><strong>把方向缩成一个问题</strong><p>例如把「做无人机目标检测」缩成「固定输入尺寸时，来自远距离画面的行人为什么容易漏检？」再问数据是否能标识远近、目标数量是否足够、哪个基线可以先验证。避免同时把少样本、实时检测、跨域和小目标都设成第一篇研究的目标。</p></aside>
-<aside class="callout deliverable"><strong>阶段交付物</strong><p>1–2 页初步计划，涵盖背景、潜在问题、可用数据与算力、预期目标。</p></aside></section>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>写一份 1–2 页的选题计划，附数据与许可、最接近的文献、第一项验证计划、预计时间和改题条件。以上面的选题为例，第一周应交一份验证集分组表、几张有代表性的漏检图和一句决定。比如「先补查遮挡标注，再决定是否比较两种输入尺寸」。</p></aside>
+</section>
 <section class="chapter" id="datasets" aria-labelledby="title-datasets"><h2 id="title-datasets">2 收集与分析数据集</h2><p>先读数据集论文与文档，了解构建过程、类别定义、覆盖场景、标注协议、许可与局限。选定基准后记录版本和划分。</p>
 <h3 id="public-benchmarks">2.1 常用公开数据集与课题组资源</h3>
 <aside class="callout">
@@ -247,36 +265,32 @@
 </div>
       </div>
 <h3 id="dataset-analysis">2.2 数据集分析</h3>
-<aside class="callout">
-<strong>第一次数据分析交什么？</strong>
-<p>先按原图、视频、地点或飞行批次生成清单并划分，之后才裁剪和增广。按训练、验证、测试分别统计独立来源数、类别、框尺寸、目标密度和空图。训练样本多时也要看独立序列数，避免把同一段视频的数千帧误当成同等数量的独立场景。</p>
-<p>先画类别与尺度分布，再随机抽查典型和罕见切片的原图与框。输出「发现、可能影响、下一步」三列。例如发现夜间小行人标注不足，先复核并注明样本量，再决定是否需要补采、补标或收窄问题。</p>
-</aside>
+<aside class="callout"><strong>第一次数据分析交什么？</strong><p>采用公开基准时沿用官方划分，确认版本和划分依据。自建数据先按原图、视频、地点或飞行批次生成清单并分组，再做裁剪和训练增广。统计独立来源数、类别、框尺寸、目标密度和空图，避免把同一段视频的数千帧当成数千个独立场景。</p><p>先画类别与尺度分布，再分层抽查验证图像和标注，交付「发现、可能影响、下一步」三列。若某一类样本本来就少，考虑补采或收窄问题。若发现漏标，先修正标注并记录版本。</p></aside>
 
 <p>先明确统计单位：图像、视频序列、帧、标注实例和唯一轨迹分别计数。对训练、验证和测试集使用一致的分析口径。</p>
 <ul class="body-list">
   <li><strong>规模与类别。</strong> 统计各划分的样本量、目标数、类别与子类、长尾类别、空图比例和每图目标密度。视频额外统计序列数量、时长和轨迹长度。</li>
   <li><strong>尺度与分布。</strong> 绘制框面积、边长与长宽比直方图，记录极小、小、中、大目标的划分依据。横向比较场景、昼夜、天气、传感器和分辨率。</li>
   <li><strong>质量与偏差。</strong> 按尺度、场景和类别分层抽检模糊、噪声、低对比度、漏标、类别错标、边界框偏差和轨迹 ID 跳变。记录问题率与复核样例。</li>
-  <li><strong>划分与泄漏。</strong> 按原始影像、视频序列、飞行批次或采集地点分组划分。检查跨划分的近重复样本和相邻裁剪块。</li>
+  <li><strong>划分与泄漏。</strong> 按任务目标检查跨划分的近重复图像和相邻裁剪块。需要验证跨地点泛化时，把完整地点留在独立划分。</li>
 </ul>
 <p>用 Python 保存可重跑的统计脚本，交付每个划分的统计表、类别柱状图、尺度直方图、代表性失败样例和数据版本记录。</p>
-<aside class="callout"><strong>先看样本再相信统计</strong><p>例如夜间小目标 AP 偏低时，先查夜间样本量、漏标和分辨率，再判断模型是否有问题。同一视频随机分帧会使相邻画面跨训练集和测试集，可能把记住背景误当成泛化。划分完成后再建立裁剪和增强版本。</p></aside>
+<aside class="callout"><strong>先看样本再相信统计</strong><p>教学情境：夜间行人召回偏低时，先核对夜间人数、框尺寸、遮挡和标签质量。若夜间图里的行人普遍更小，可先比较同一尺度的昼夜样本，再检查光照是否仍值得研究。</p></aside>
 <div class="subsection" id="annotation">
 <h3 id="title-annotation">2.3 学习数据标注</h3>
 <aside class="callout">
 <strong>把标注规则写成可检查的例子</strong>
 <p>为可见部分、严重遮挡、旋转目标、忽略区域各写一条正反例。先做小批试标并复核分歧，导出后把框画回图上，检查类别编号、坐标和旋转角度。冻结标注版本后再做基线，才能知道后续指标变化来自模型还是标签。</p>
 </aside>
-<p class="tag">教学示意</p><div class="box-grid">
+<p class="tag">教学示意 · 同一目标的两种框</p><div class="box-grid">
         <figure><div class="box-demo"><i class="hbb"></i></div><figcaption><strong>HBB</strong> 水平框，边与图像坐标轴平行</figcaption></figure>
         <figure><div class="box-demo"><i class="obb"></i></div><figcaption><strong>OBB</strong> 旋转框，贴合目标朝向</figcaption></figure>
       </div>
+<p>旋转框可更贴合细长、倾斜的目标，但需要相应标注、模型和评测协议。标水平框还是旋转框，先看任务及基准要求。</p>
 <p>先制定类别、遮挡、截断、最小标注目标、忽略区域和旋转角度规范。抽样试标并双人复核，修订规范后再扩大标注。可用预训练模型预标注，由人工修正并查找漏标。</p>
 <p>常用格式包括 COCO JSON、YOLO TXT、PASCAL VOC XML 和 DOTA。转换后把样本框画回原图，检查坐标、类别编号、单位与角度。</p>
 <ul class="link-set"><li><a href="https://www.cvat.ai/">CVAT</a></li><li><a href="https://github.com/HumanSignal/labelImg">LabelImg</a></li><li><a href="https://labelstud.io/">Label Studio</a></li><li><a href="https://github.com/vietanhdev/anylabeling">AnyLabeling</a></li></ul>
-<aside class="callout"><strong>先按来源划分，再裁剪或增强</strong><p>同一视频序列的帧、同一原始遥感影像的图块放在同一划分。用验证集调参，保留独立测试集用于最终评估。</p></aside>
-<aside class="callout"><strong>先定规则再扩大标注</strong><p>用少量容易混淆的样例写清遮挡、截断、极小目标和忽略区域怎么处理。两个人用同一规则独立试标，再把分歧变成可执行的例子。预标注后也要主动找漏标，单纯修正已有预测框会把模型的遗漏带进数据集。</p></aside>
+<aside class="callout"><strong>标注完成后怎样验收？</strong><p>用一小批样本做独立试标，把分歧写进规则。预标注后主动找漏标，并抽检容易被工具遗漏的弱目标。转换格式后将框画回图上。发现问题就修订并记录版本，相关基线也用同一新版本重评。</p></aside>
 <aside class="callout deliverable"><strong>阶段交付物</strong><p>数据集汇总表、数据统计及可视化、标注样例、质量记录与格式转换脚本。</p></aside>
 </div>
 </section>
@@ -338,7 +352,7 @@
 </ol>
 <aside class="callout"><strong>读完之后怎样检查自己是否理解？</strong><p>合上论文向同伴解释「问题—方法—证据—局限」，并给每条判断标出页码、图表号或代码位置。别只抄摘要、背模块名或把作者推测当结论。</p></aside>
 <ul class="link-set"><li><a href="https://scholar.google.com/">Google Scholar</a></li><li><a href="https://arxiv.org/">arXiv</a></li><li><a href="https://openaccess.thecvf.com/">CVF Open Access</a></li></ul>
-<aside class="callout deliverable"><strong>阶段交付物</strong><p>扫读 15–30 篇，精读 5–10 篇核心论文，形成综述与对比表。</p></aside></section>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>形成文献对照表，写明最相关的基线、评估规则和待查问题。可先精读 2–3 篇直接相关的论文，再按需要扩展到综述。</p></aside></section>
 <section class="chapter" id="code" aria-labelledby="title-code"><h2 id="title-code">4 学习开源代码与复现基准</h2><p>初学者可从 Ultralytics YOLO 入手，再比较 MMDetection 和 DETR 系列。沿代码追踪数据输入与预处理、特征前向、匹配、损失、反向传播、推理后处理与评估。</p>
 <h3 id="recommended-code">4.1 推荐开源项目</h3>
 <ul class="resources"><li><a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLO</a><span>YOLO学习、训练与模型修改</span></li><li><a href="https://github.com/open-mmlab/mmdetection">MMDetection</a><span>多种目标检测算法复现</span></li><li><a href="https://github.com/open-mmlab/mmrotate">MMRotate</a><span>遥感旋转目标检测</span></li><li><a href="https://github.com/facebookresearch/detectron2">Detectron2</a><span>两阶段检测及其他视觉任务</span></li><li><a href="https://github.com/facebookresearch/detr">DETR</a><span>Transformer目标检测</span></li><li><a href="https://github.com/fundamentalvision/Deformable-DETR">Deformable DETR</a><span>多尺度可变形注意力检测</span></li><li><a href="https://github.com/IDEA-Research/DINO">DINO</a><span>高性能DETR类检测算法</span></li><li><a href="https://github.com/lyuwenyu/RT-DETR">RT-DETR</a><span>实时Transformer目标检测</span></li><li><a href="https://github.com/IDEA-Research/GroundingDINO">Grounding DINO</a><span>开放词汇目标检测</span></li>
@@ -356,7 +370,7 @@
   <li>追踪数据加载、缩放、裁剪、增广与批处理，用可视化核对转换后的标注。</li>
   <li>在几个批次上试训或过拟合，验证读取、梯度、损失和检查点保存。</li>
   <li>按数据流阅读骨干、特征融合、匹配、回归、优化及后处理，画出张量形状。</li>
-  <li>按作者配置在完整公开基准训练和验证，记录实际运行命令、每轮指标与偏差。</li>
+  <li>先用作者公开权重复跑评估，记录命令和与公开结果的差异。算力允许时，再按官方配置完整复训；在小数据上复跑时写明范围。</li>
   <li>获授权后迁移到课题组数据，先检查标签映射与划分，再保存组内数据版本和评测记录。</li>
   <li>围绕一个假设只改一项结构、损失或训练策略，保持其余变量一致。</li>
   <li>对比改动前后的 AP、分组误差和时延，保存配置、权重、日志、预测样例和失败记录。</li>
@@ -367,31 +381,40 @@
 <strong>复现时按成本从低到高排查</strong>
 <p>先画几张标签和预测，确认类别映射、坐标、输入归一化与评测器，再检查预训练、训练轮数和版本。如果小批量训练也学不会，先定位数据或训练链路问题。用原始配置跑通再单独改一项，才知道差异从何而来。</p>
 </aside>
-<aside class="callout deliverable"><strong>阶段交付物</strong><p>在一致的评价协议下训练和评估 2–3 个代表性检测器，形成可复现基线。</p></aside></section>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>先建立一个能复跑的基线，留存配置和评估结果。按研究问题与预算选其他代表性对照，说明哪些结果来自复跑、公开权重或原论文。</p></aside></section>
 <section class="chapter" id="failures" aria-labelledby="title-failures"><h2 id="title-failures">5 分析现有方法的局限</h2><p>按场景、类别与子类、尺度和环境条件报告 AP、召回率及样本量。核对预测和真值，区分正确检测、漏检、背景误检、定位偏差、类别错误与重复检测。</p>
 <h3 id="failure-scenarios">5.1 分析方法失效的典型场景</h3>
 <div class="detail-grid"><div><p class="item-title"><strong>极小目标</strong></p><p>无人机及卫星图像中的少像素目标容易漏检。</p></div><div><p class="item-title"><strong>密集与遮挡</strong></p><p>检查目标合并、漏检和重复检测。</p></div><div><p class="item-title"><strong>细粒度子类</strong></p><p>相似的飞机、船舶及车辆子类容易混淆。</p></div><div><p class="item-title"><strong>低对比度</strong></p><p>红外弱目标与夜间目标可能融入背景。</p></div><div><p class="item-title"><strong>背景干扰</strong></p><p>海浪、建筑和云层可能触发误检。</p></div><div><p class="item-title"><strong>旋转定位</strong></p><p>按角度及长宽比分组，检查水平框的定位误差。</p></div></div>
 <h3 id="failure-slices">5.2 从多个维度分析检测结果</h3>
-<figure class="chart"><figcaption><strong>分场景 AP50</strong><span class="tag">教学示例 · 假设数据</span></figcaption><ul><li><span>普通场景</span><div class="bar" aria-hidden="true"><i style="--value:85.2%"></i></div><strong>85.2%</strong></li><li><span>无人机小目标</span><div class="bar" aria-hidden="true"><i style="--value:48.6%"></i></div><strong>48.6%</strong></li><li><span>密集目标</span><div class="bar" aria-hidden="true"><i style="--value:53.4%"></i></div><strong>53.4%</strong></li><li><span>夜间场景</span><div class="bar" aria-hidden="true"><i style="--value:42.7%"></i></div><strong>42.7%</strong></li><li><span>红外弱目标</span><div class="bar" aria-hidden="true"><i style="--value:36.8%"></i></div><strong>36.8%</strong></li><li><span>复杂海洋背景</span><div class="bar" aria-hidden="true"><i style="--value:45.3%"></i></div><strong>45.3%</strong></li></ul></figure>
-<p>结合混淆矩阵、PR 曲线和特征图检查下降因素，比较 YOLO 与 DETR 是否存在同类问题，并用控制变量实验区分数据、表示、匹配或训练因素。</p>
+<p>接续 <a href="#topic-plan">1.2 的选题示例</a>。假设同一个检测器在同一验证集上运行，固定置信度阈值，并以 IoU ≥ 0.50 做同类一对一匹配。按原图行人框的像素高度分组。图中召回率是「检出框数 ÷ 该组参与评估的标注框数」。</p>
+<figure class="chart">
+  <figcaption><strong>同一验证集的行人召回率</strong><span class="tag">教学示例 · 假设数据</span></figcaption>
+  <ul>
+    <li><span>低于 16 像素</span><div class="bar" aria-hidden="true"><i style="--value:40%"></i></div><strong>40%</strong></li>
+    <li><span>16–31 像素</span><div class="bar" aria-hidden="true"><i style="--value:70%"></i></div><strong>70%</strong></li>
+    <li><span>至少 32 像素</span><div class="bar" aria-hidden="true"><i style="--value:80%"></i></div><strong>80%</strong></li>
+  </ul>
+</figure>
+<p>假设每组各有 30 个行人实例。最小尺度组检出 12 个，漏掉 18 个，召回率为 40%。最大尺度组检出 24 个，召回率为 80%。分组差距值得追查。下一步检查漏检是否集中在某个来源、遮挡场景或某类难标样本，再决定要验证哪种解释。</p>
+<p>这里展示的是一个固定阈值的召回率。比较模型在不同置信度阈值下的表现时，还应看精确率–召回率曲线（PR 曲线）和 AP。实际汇报并列报告每个分组的图像数、标注实例数与抽样方式。</p>
 
 <h4 id="failure-questions">进一步思考的问题</h4>
 <ol class="body-list">
-  <li>为什么普通场景表现较好，特定场景下降？先核对组内样本、类别构成和标注规则，判断两组是否真的可比。</li>
+  <li>为什么小行人一组更常漏检？先核对样本来源、遮挡、框标注和置信度。若差距只出现在少量图像中，先扩大核查。</li>
   <li>哪些类别或子类最容易漏检、误检或混淆？把错误率和样本数一起列出，抽查漏标与相似类别。</li>
   <li>下降更像尺寸、分辨率、遮挡、天气或背景造成的吗？比较同类且尺寸接近的样本，或固定场景做一个受控变化。</li>
   <li>问题来自数据质量、特征表示、匹配、训练还是后处理？先排查标签与阈值，再设计一个能区分两种解释的单变量实验。</li>
   <li>不同算法是否出现同类错误？让 YOLO 与 DETR 使用同一数据划分和评估协议，先比较共同失败，再查看各自特有的错误。</li>
   <li>什么证据会让我改口？写下反例、复验组及可接受的随机波动。一次观测到的相关性只是后续验证的线索。</li>
 </ol>
-<aside class="callout"><strong>读图时应避免什么？</strong><p>不要把图中的假设 AP50 当成模型成绩。检查实际实验时，也不要只挑最差场景或几张好看的图。预先定义分组并保留分组样本量，才能区分稳定差异和偶然波动。</p></aside>
+<aside class="callout"><strong>从这张图能推断什么？</strong><p>假设数据只演示如何读数。真实观察到尺度差异时，把它作为待验证线索，预先定义分组、报告样本量，并保留表现好与差的代表样例。</p></aside>
 
 <aside class="callout">
 <strong>用例和分母要一起看</strong>
 <p>从同一验证集抽取成功、失败和边界样例，标注类别、尺度、天气或遮挡，并列出每组的图像数与实例数。先比较经常复现的现象。若换一种划分或阈值就消失，把它记为待验证的线索。</p>
 </aside>
 <h3 id="failure-taxonomy">5.3 开展系统性的错误分析</h3>
-<p>固定类别匹配、IoU 与置信度阈值。标注真值与预测框，分别记录漏检、重复、背景误报、定位及类别错误，复核疑似漏标并保存典型样例。</p>
+<p>做逐图诊断时，先按照基准处理忽略区域和类别，再设定 IoU、置信度和匹配规则。先找正确匹配和漏掉的真值，再按一致的规则把错误预测归为重复、背景误报、定位偏差或类别错误。报告 AP 时沿用官方评测器对预测分数排序的过程。发现疑似漏标时交给人工复核。</p>
 <ul class="link-set"><li><a href="https://github.com/dbolya/tide">TIDE</a></li><li><a href="https://github.com/voxel51/fiftyone">FiftyOne</a></li></ul>
 <aside class="callout deliverable"><strong>阶段交付物</strong><p>一份局限性分析报告，包含量化结果、典型失败样例、可能原因和后续研究问题。</p></aside></section>
 <section class="chapter" id="method" aria-labelledby="title-method"><h2 id="title-method">6 从失败现象到研究方法</h2><h3 id="research-hypothesis">6.1 从可验证的研究问题出发</h3>
@@ -399,7 +422,7 @@
 <h4 id="hypothesis-steps">推荐的科研思路</h4>
 <ol class="body-list">
   <li>先用可复现结果界定问题：哪个基线、什么数据、哪一组样本、哪种错误。</li>
-  <li>列出两种以上可能原因，用分组结果、错误样例与低成本试验排除解释。</li>
+  <li>列出两种以上可能原因，结合分组结果和错误样例，设计低成本试验区分这些解释。</li>
   <li>写出可证伪假设：如果原因确实如此，针对性改动将改善哪个指标，代价上限是什么，什么结果会推翻解释？</li>
   <li>设计最小改动与对照：固定输入和训练协议，让改动、基线与简单替代方案回答同一个问题。</li>
   <li>根据证据迭代：重复关键结果，核对局限，然后做继续、缩小或放弃这个假设的决定。</li>
@@ -418,16 +441,16 @@
 <p>如果怀疑下采样丢失了小目标细节，先用公平设置比较提高分辨率、简单特征融合和原基线。若简单方案已经解释了收益，先报告该发现。只有当现有对照解释不了剩余问题时，才需要设计更复杂的模块。</p>
 </aside>
 <h3 id="uav-example">6.3 完整科研示例 · 无人机小目标</h3>
-<p>以下为教学用研究方案，描述要验证的观察和假设。实验完成后，应依据实际结果决定是否保留这条解释。</p>
+<p>此处延续 <a href="#topic-plan">1.2 的选题</a>和 <a href="#failure-slices">5.2 的分组诊断</a>。下面是教学实验计划，涉及的观察和假设均需用真实数据验证。</p>
 <ol class="body-list">
-  <li><strong>问题发现。</strong> 用统一评估器复现 YOLO 与 DETR 基线，在 VisDrone 或 AI-TOD 的验证集按基准尺度分组。记录漏检占比、样本数和失败图，定位「什么尺寸、哪个类别、什么场景」的下降最稳定。</li>
-  <li><strong>原因分析。</strong> 核对漏标、坐标转换与缩放后框大小。比较特征层分辨率、不同遮挡组和提高输入尺寸的结果，把下采样丢失细节与低对比度、遮挡或标注差异区分开。</li>
-  <li><strong>科学假设。</strong> 固定输入尺寸、训练预算和评估器，融合浅层高分辨率细节与高层语义能减少指定小目标组的漏检，提高 AP_S，并保持可接受的延迟。预先写明何种结果不支持假设。</li>
-  <li><strong>方法设计。</strong> 先做简单的浅层特征融合，再测试是否需要尺度感知的融合权重。画出输入、特征与输出，把高分辨率分支、融合方式和其他设定分开。</li>
-  <li><strong>实验验证。</strong> 比较原基线、高分辨率输入、简单融合与完整方法。在可行时复跑多个种子，并在独立基准复验。报告 AP_S、其他尺度、漏检、GFLOPs、延迟和显存。组内数据获授权后方可加入评估。</li>
-  <li><strong>形成科研成果。</strong> 把观察、证据、方法图、消融和失败案例整理成可复查记录。若提升只来自输入尺寸、落在随机波动内，或明显牺牲其他尺度，就收窄结论或调整假设。证据充分时再形成论文贡献。</li>
+  <li><strong>确认现象。</strong> 先在公开验证集上跑通一个基线，再视预算用另一个模型复查。沿用同一匹配规则和高度分组，记录检出、漏检、实例数和样例来源。</li>
+  <li><strong>列出竞争解释。</strong> 小框经缩放后只剩少量像素，可能丢失细节。遮挡、低对比度或漏标也可能造成类似表现。先复核真值，并在遮挡程度相近的样本间比较。用同一检查点在两个推理尺寸下做先导试验，同时记录误报和延迟。结果只说明系统对这一设置的敏感性。</li>
+  <li><strong>写下假设。</strong> 在相同输入尺寸和训练预算下，引入更高分辨率的特征层，可能提升预先定义的小行人组的检出，同时将延迟控制在可接受范围内。预先设定主要指标和延迟上限。效果反复消失或超出成本目标时，重新评估假设。</li>
+  <li><strong>做最简单的原型。</strong> 在固定输入下添加浅层高分辨率特征，并先用简单的融合方式。若要研究尺度感知融合，再把它作为可单独开关的第二项改动。</li>
+  <li><strong>验证并记录取舍。</strong> 按同一训练与评测规则比较原基线、高输入分辨率方案和特征改动。用 <a href="#ablation-example">7.3 的消融思路</a>分开比较两项改动。报告分组召回、误报、基准 AP、其他尺度、运行成本与波动。若换数据集，先核对是否有可比的类别和评测协议。</li>
+  <li><strong>用证据收束结论。</strong> 若提高输入尺寸已达到同样效果，讨论成本差异。若收益容易消失，记录负结果并检查解释。冻结模型和协议之后再按规则报告测试结果。</li>
 </ol>
-<aside class="callout deliverable"><strong>阶段交付物</strong><p>明确问题、动机、假设、创新点、方法图与初步结果。</p></aside></section>
+<aside class="callout deliverable"><strong>阶段交付物</strong><p>明确问题、动机、可证伪的假设、最小对照、原型图和先导结果。正式贡献根据第 7 章的验证结果确定。</p></aside></section>
 <section class="chapter" id="experiments" aria-labelledby="title-experiments"><h2 id="title-experiments">7 实验验证与结果分析</h2><p>统一数据划分和评价协议，尽量控制输入尺寸、骨干、预训练与训练策略。速度比较用相同硬件、批大小与计时范围。</p>
 <p>先写一句主张、一项主要指标和一个足以推翻主张的结果，再排实验。小目标方法应由目标尺度上的改善支持，总体 AP 与速度用于判断其他目标和部署预算的代价。</p>
 
@@ -435,7 +458,7 @@
 <ul class="body-list">
   <li><strong>IoU、精确率和召回率。</strong> IoU 衡量预测框与真值框的重叠。按基准规则匹配后，精确率是预测中正确检测的比例，召回率是真值中被检出的比例。报告一个工作点时注明置信度和匹配阈值。</li>
   <li><strong>AP50、AP75 与 COCO AP。</strong> AP 综合不同置信度下的精确率和召回率。AP75 比 AP50 更严格，较容易暴露定位偏差。COCO 风格 AP 使用 0.50 到 0.95 的 10 个 IoU 阈值并按评测规则汇总类别。</li>
-  <li><strong>分组与任务差异。</strong> 报告 AP_S、AP_M、AP_L、类别 AP、分组定义和样本量。旋转框沿用基准的旋转框 IoU。红外多目标跟踪还应考虑 HOTA、IDF1 等轨迹指标。</li>
+  <li><strong>分组与任务差异。</strong> 若基准提供 AP_S、AP_M、AP_L，说明其尺度定义并报告适用项。另列自定分组的召回、误报、依据及样本量。旋转框沿用基准的旋转框 IoU。红外多目标跟踪还应考虑 HOTA、IDF1 等轨迹指标。</li>
   <li><strong>计算成本。</strong> 在指定输入尺寸下报告参数量、FLOPs、峰值显存、延迟和 FPS。注明硬件、批量、数值精度、预热和计时范围。吞吐回答每秒处理多少图像，延迟回答单次请求等待多久。</li>
 </ul>
 <ul class="link-set"><li><a href="https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py">COCO 官方评测实现</a></li><li><a href="https://github.com/JonathonLuiten/TrackEval">TrackEval 评测工具</a></li></ul>
@@ -455,12 +478,13 @@
   <li><strong>可视化和失败。</strong> 用预设规则抽取成功、失败和边界样例。在同一张图上对照真值与不同模型的预测，解释改善具体体现在哪里。</li>
 </ol>
 <h3 id="ablation-example">7.3 消融实验 · 教学示例数据</h3>
-<div class="table-wrap"><table><thead><tr><th scope="col">基线</th><th scope="col">模块 A</th><th scope="col">模块 B</th><th scope="col">AP (%)</th><th scope="col">AP_S (%)</th><th scope="col">GFLOPs</th></tr></thead><tbody><tr><th scope="row">✓</th><td>—</td><td>—</td><td>35.2</td><td>18.3</td><td>45.2</td></tr><tr><th scope="row">✓</th><td>✓</td><td>—</td><td>36.4</td><td>20.1</td><td>46.5</td></tr><tr><th scope="row">✓</th><td>—</td><td>✓</td><td>36.1</td><td>19.8</td><td>46.0</td></tr><tr><th scope="row">✓</th><td>✓</td><td>✓</td><td>37.3</td><td>21.6</td><td>47.3</td></tr></tbody></table></div>
-<p>先找对照项。示例中加 A 后 AP 从 35.2 升到 36.4（+1.2 个百分点），AP_S 从 18.3 升到 20.1（+1.8 个百分点），增加 1.3 GFLOPs。分别比较 A、B 与 A+B，可以判断组合是否值得额外开销。</p>
-<aside class="callout"><strong>这些数字能支撑什么？</strong><p>表中都是教学示例。真实实验还要看其他尺度、随机波动和失败样例。如果运行同时提高了输入分辨率，收益仍可能来自更多像素。先隔离变量再解释改善。</p></aside>
+<p>以下为假设结果。接续 <a href="#uav-example">6.3</a>，A 加入高分辨率特征层，B 将原有的多尺度融合换为尺度感知融合。B 可单独用于原有特征层。四组用同一数据划分、输入尺寸、训练预算和评测器。表中的 AP_S 按所用评测器的尺度定义计算。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">设置</th><th scope="col">模块 A</th><th scope="col">模块 B</th><th scope="col">AP (%)</th><th scope="col">AP<sub>S</sub> (%)</th><th scope="col">GFLOPs</th></tr></thead><tbody><tr><th scope="row">基线</th><td>—</td><td>—</td><td>35.2</td><td>18.3</td><td>45.2</td></tr><tr><th scope="row">仅加 A</th><td>✓</td><td>—</td><td>36.4</td><td>20.1</td><td>46.5</td></tr><tr><th scope="row">仅加 B</th><td>—</td><td>✓</td><td>36.1</td><td>19.8</td><td>46.0</td></tr><tr><th scope="row">A+B</th><td>✓</td><td>✓</td><td>37.3</td><td>21.6</td><td>47.3</td></tr></tbody></table></div>
+<p>先比较「仅加 A」与基线，AP_S 从 18.3% 升到 20.1%，高 1.8 个百分点，计算量多 1.3 GFLOPs。再比较「A+B」与「仅加 A」，检验已有 A 时 B 的额外收益和成本。若研究问题指向小行人，还应回看 5.2 的分组召回与误报。</p>
+<aside class="callout"><strong>这些数字能支撑什么？</strong><p>假设表演示了比较方法。真实研究还要用多次运行检查波动、用配平条件检查两项设计的影响，并测量实际延迟。GFLOPs 反映计算量，部署速度还受硬件和实现影响。</p></aside>
 <h3 id="reproducibility">7.4 保证实验公平性和可复现性</h3>
 <ol class="body-list">
-  <li><strong>冻结评测。</strong> 保存划分清单、数据版本、类别映射、忽略项、评测器和主指标。验证集负责选模型，测试集留给最终报告。</li>
+  <li><strong>冻结评测。</strong> 保存划分清单、数据版本、类别映射、忽略项、评测器和主指标。用训练集拟合模型，验证集调参和定对照，测试集按基准规则做最终报告。看到测试结果后调整方案，需要新的独立评估才能重新检验主张。</li>
   <li><strong>控制条件。</strong> 匹配骨干、输入、预训练、增广和训练预算。无法匹配的条件写入表格，必要时补充对照。</li>
   <li><strong>统一计时。</strong> 固定设备、推理框架、精度、批量和预热，标明是否包含前后处理及统计方式。</li>
   <li><strong>说明波动。</strong> 预算允许时用同一组随机种子成对复跑关键比较，记录均值和离散程度。只有一次运行时注明限制。</li>
@@ -527,18 +551,18 @@
 </ul>
 
 <ul class="link-set"><li><a href="https://www.overleaf.com/">Overleaf</a></li><li><a href="https://www.zotero.org/">Zotero</a></li><li><a href="https://scholar.google.com/">Google Scholar</a></li><li><a href="https://arxiv.org/">arXiv</a></li><li><a href="https://openaccess.thecvf.com/">CVF Open Access</a></li><li><a href="https://github.com/">GitHub</a></li></ul>
-<h3 id="submission-checklist">8.3 投稿前检查与审稿回应</h3>
+<h3 id="submission-checklist">8.3 投稿检查清单与审稿回应</h3>
 <ol class="body-list">
   <li>让一位同学读完只复述「问题、贡献、最强证据、边界」。若复述与正文不符，先修正论证顺序。</li>
   <li>为每条主张核对原始数据、运行 ID、图表、统计与引用，检查复现包是否包含环境、运行命令、配置和授权允许共享的材料。</li>
   <li>由合作者确认作者顺序、资助、数据用途和声明。检查 PDF 中的图文清晰度、交叉引用、补充材料、版本和元数据，按对应投稿系统复核预览。</li>
   <li>收到评审后，用「意见、直接回答、依据、修改位置」逐条组织回复。区分补充证据与修正表述，无法验证的主张收窄范围。</li>
 </ol>
-<ul class="link-set"><li><a href="https://neurips.cc/public/guides/PaperChecklist">NeurIPS 论文检查清单（参考）</a></li></ul>
+<ul class="link-set"><li><a href="#cvpr-checklist">CVPR 投稿检查清单</a></li><li><a href="#tgrs-checklist">IEEE TGRS 投稿检查清单</a></li></ul>
 <aside class="callout"><strong>什么时候先补工作？</strong><p>关键对照未完成、核心结果无法复现或提升落在随机波动内时，先补实验或收窄结论。</p></aside>
 
-<h3 id="cvpr-checklist">8.4 CVPR 投稿检查清单</h3>
-<p>以下以 CVPR 2027 主会作者指南为例，核对日期为 2026 年 12 月 3 日。投稿时以目标届次和赛道的官方说明为准。</p>
+<h4 id="cvpr-checklist">CVPR 投稿检查清单</h4>
+<p>以下以 CVPR 2027 主会作者指南为例，核对日期为 2026 年 12 月 4 日。投稿时以目标届次和赛道的官方说明为准。</p>
 <ul class="body-list">
   <li><strong>模板与篇幅。</strong> 以 CVPR 2027 主会为例，用当届官方投稿模板。正文含图表最多 8 页。仅含参考文献和必需 LLM 使用声明的附加页不计入正文上限。</li>
   <li><strong>双盲与链接。</strong> 检查 PDF、致谢、项目链接、代码包、视频与元数据是否泄露身份。关键证据放在正文，按当届要求处理匿名自引与外部链接。不得将实质相同稿件同时投往其他会刊，按规定匿名披露相关工作。</li>
@@ -547,13 +571,13 @@
 </ul>
 <ul class="link-set"><li><a href="https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines">CVPR 2027 官方作者指南</a></li><li><a href="https://cvpr.thecvf.com/Conferences/2027/Dates">CVPR 2027 官方日程</a></li></ul>
 
-<h3 id="tgrs-checklist">8.5 IEEE TGRS 投稿检查清单</h3>
-<p>以下以 IEEE Transactions on Geoscience and Remote Sensing 官方作者说明为例，核对日期为 2026 年 12 月 3 日。定稿前核对期刊页面和投稿系统。</p>
+<h4 id="tgrs-checklist">IEEE TGRS 投稿检查清单</h4>
+<p>以下以 IEEE Transactions on Geoscience and Remote Sensing 官方作者说明为例，核对日期为 2026 年 12 月 4 日。定稿前核对期刊页面和投稿系统。</p>
 <ul class="body-list">
   <li><strong>选刊依据。</strong> 先说明遥感或地学观测条件如何产生你的研究难点，以及方法对数据处理或解译的贡献。用传感器、场景、空间分辨率或区域划分说明结果适用范围。</li>
   <li><strong>稿件与投稿系统。</strong> 提交英文 IEEE 双栏、单倍行距 PDF，修回稿同样适用。TGRS 使用单匿名评审，核对作者、单位、通讯信息和 ORCID。使用官方作者入口，按系统要求准备附件。</li>
   <li><strong>实验完整性与图文。</strong> 保留采集条件、评价协议、重复实验及失败分析。按 IEEE 样式排参考文献与 Index Terms，摘要自包含。图表编号、在正文引用，图注和轴标签应能独立理解。</li>
-  <li><strong>原创性、AI 与出版费用。</strong> 向编辑如实说明重叠工作或早期版本，按 IEEE 政策在致谢披露 AI 生成内容的工具、涉及部分和使用程度。投稿前分别核对传统或开放获取选项与超页费用。</li>
+  <li><strong>原创性、AI 与出版费用。</strong> 向编辑如实说明重叠工作或早期版本，核对原创性与并行投稿政策。按 IEEE 政策在致谢披露 AI 生成内容所用工具、涉及部分和使用程度。仅用于语言编辑或语法改进时，IEEE 建议主动披露。投稿前核对出版选项和超页费用。</li>
 </ul>
 <ul class="link-set"><li><a href="https://www.grss-ieee.org/publications/author-resources/tgrs-information-for-authors/">TGRS 官方作者说明</a></li><li><a href="https://www.grss-ieee.org/publications/author-resources/tgrs-peer-review/">TGRS 同行评审规则</a></li><li><a href="https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-the-text-of-your-article/structure-your-article/">IEEE 论文结构</a></li><li><a href="https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/">IEEE 投稿与 AI 披露政策</a></li></ul>
 </section>
@@ -592,16 +616,37 @@
 <p>会前写一个希望大家帮助决定的问题，附一张可追溯图表。会后把决定拆成下一项实验、负责人、完成时间和停止条件，写回科研日志。下次汇报先核对上次决定产生了什么证据，再添加新任务。</p>
 </aside>
 <h3 id="group-log-example">10.3 一条可复用的周报记录</h3>
-<aside class="callout"><strong>教学示例</strong><p>目标：检查小目标漏检与缩放的关系。证据：同一批验证图的尺寸统计、两种输入下的预测和运行 ID。判断：先审查小目标漏标。下一步：固定训练设置，对比两种输入下的 AP_S、样本量和延迟。</p></aside>
+<aside class="callout"><strong>教学示例 · 无人机行人误差分析周报</strong>
+<ul class="body-list">
+  <li><strong>目标。</strong> 用固定设置检查小行人是否更常漏检。</li>
+  <li><strong>结果。</strong> 假设验证样本中低于 16 像素组检出 12/30 个行人框，至少 32 像素组检出 24/30 个。图像、配置和预测对应运行 R01（示意编号）。</li>
+  <li><strong>判断。</strong> 需要核查漏标、遮挡和图像是否来自相近帧，差距的成因仍待验证。</li>
+  <li><strong>下一步。</strong> 先抽查两组的错误图。差距若仍然存在，再用同一检查点比较两个推理输入尺寸，记录分组召回、误报和延迟。</li>
+</ul>
+</aside>
 <aside class="callout"><strong>不建议的做法</strong><p>避免只汇报读了几篇、跑了几次，或只展示成功结果。说明证据回答了什么、哪些问题仍不确定。影响进度的阻塞应尽早提出。</p></aside>
 </section><section class="chapter" id="final-advice" aria-labelledby="title-final-advice">
-<h2 id="title-final-advice">11 最后的建议</h2>
-<p>先打好基础，再用独立思考和系统实验解释有价值的问题。读不懂论文、运行失败和结果不理想时，带上最小样例、日志和已尝试的排查步骤找导师或同学讨论。为课程和科研留出合理时间，积累足以支持论文或毕业设计的证据。</p>
-
-<aside class="callout">
-<strong>第一周可以做到什么？</strong>
-<p>选一个能获取数据的问题，浏览代表性图像，跑通一种预训练检测器，保存几个正确与错误预测，最后写下一条能被下次实验回答的问题。第一周的成功可以是一份清楚、能复查的笔记。</p>
-</aside>
+<h2 id="title-final-advice">11 常用科研建议</h2>
+<p>把每周安排写成一件能交付的小事、一个准备检查的判断，以及一次复盘。下面的做法适用于课程项目、毕业设计和第一项科研课题。</p>
+<h3 id="weekly-practice">11.1 把任务拆到一周内能完成</h3>
+<ul class="body-list">
+  <li><strong>一次查清一个关键问题。</strong> 例如本周先确认小框组的行人漏检率是否更高。用一张图或一张表回答，下一周再决定是否要动模型。</li>
+  <li><strong>安排预算，设好检查点。</strong> 先用短任务检查读取、显存和输出。长实验设最长运行时间并定期保存检查点，失败后可以尝试从最近的检查点继续。为复跑、写作和合作者审阅留出时间。</li>
+  <li><strong>让记录找得回来。</strong> 用运行编号把问题、代码提交、配置、数据版本和图表串起来。每个结论应能追溯到支撑它的原始运行记录。</li>
+</ul>
+<h3 id="research-blockers">11.2 遇到卡点或负结果时</h3>
+<ul class="body-list">
+  <li><strong>把问题缩到最小再求助。</strong> 带来一条可执行命令、一张有问题的图或一段简短日志，附上预期、实际和已试过的排查。这样导师或同伴更容易接手。</li>
+  <li><strong>把负结果写成可用的信息。</strong> 记录哪个对照、在哪些条件下未见改善，以及哪些解释因此变得不太可能。仍无法区分原因时，写出下一项成本最低的检查。</li>
+  <li><strong>给改题设条件。</strong> 连续几轮都缺少独立样本、授权或算力时，约导师复盘。缩到一个公开数据集、一个类别或一种失败，有时就能恢复进展。</li>
+</ul>
+<h3 id="sharing-practice">11.3 提交或分享前</h3>
+<ul class="body-list">
+  <li><strong>让同伴做一次独立复核。</strong> 请同伴按说明重跑一项结果，或者仅看图表复述主张。优先补上缺少的命令和未说明的假设，说明指标怎么算。</li>
+  <li><strong>确认授权、引用与署名。</strong> 引用数据、开源实现和预训练权重，和合作者确认分工及署名。发布前核对数据、示例、代码和权重的授权。使用外部工具前，先确认共享范围。</li>
+  <li><strong>给自己留一份回顾。</strong> 用一页记下最可靠的发现、仍未验证的解释和可以交给下一位同学的材料，让后续工作有清楚起点。</li>
+</ul>
+<aside class="callout"><strong>第一周可以做到什么？</strong><p>在公开数据上跑通一个预训练检测器，保存正确检测、漏检和误报各一例，留下数据出处和运行命令。用一句话写下下周想查证的问题。</p></aside>
 </section>
 
       </article>

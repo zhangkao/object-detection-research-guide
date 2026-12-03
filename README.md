@@ -12,4 +12,4 @@ A practical guide for undergraduate and early-stage object detection researchers
 - 中英文入口使用一致的章节锚点，更新时请同步维护。Keep matching section IDs across the Chinese and English pages.
 - GitHub Pages 从 `main` 分支根目录发布。GitHub Pages serves the site from the root of `main`.
 
-航拍图及标注框为合成教学示意。AP50 和消融表为假设数据。课题组数据章节说明如何申请使用授权。The harbor scene and its boxes are synthetic teaching illustrations. The AP50 and ablation values are hypothetical. The group-data section describes how to request authorization.
+航拍图及标注框为合成教学示意。行人召回率和消融表使用假设数据。课题组数据章节说明如何申请使用授权。 The harbor scene and its boxes are synthetic teaching illustrations. The pedestrian recall and ablation values are hypothetical. The group-data section describes how to request authorization.
