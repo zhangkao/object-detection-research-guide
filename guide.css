@@ -176,3 +176,4 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
   .chapter h2, h3 { break-after: avoid; }
   figure, .callout, .detail-grid > div, tr { break-inside: avoid; }
 }
+.chapter h3[id] { scroll-margin-top: 1.35rem; }
