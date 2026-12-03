@@ -156,7 +156,7 @@
             </details>
           </li>
           <li class="toc-entry toc-branch">
-            <a class="toc-link" href="#timeline"><span class="toc-number">9</span><span>A suggested 12-month plan</span></a>
+            <a class="toc-link" href="#timeline"><span class="toc-number">9</span><span>A suggested 6-month plan</span></a>
             <details class="toc-subsections">
               <summary aria-label="Subsections of chapter 9"></summary>
               <ul class="toc-sublist">
@@ -581,13 +581,20 @@
 </ul>
 <ul class="link-set"><li><a href="https://www.grss-ieee.org/publications/author-resources/tgrs-information-for-authors/">TGRS information for authors</a></li><li><a href="https://www.grss-ieee.org/publications/author-resources/tgrs-peer-review/">TGRS peer review</a></li><li><a href="https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-the-text-of-your-article/structure-your-article/">IEEE article structure</a></li><li><a href="https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/">IEEE submission and AI disclosure policies</a></li></ul>
 </section>
-<section class="chapter" id="timeline" aria-labelledby="title-timeline"><h2 id="title-timeline">9 A suggested 12-month plan</h2><p>Adjust this suggested schedule to coursework, compute, and progress. Build foundations in the first two months. Aim for concrete milestones and submit when evidence warrants it.</p>
+<section class="chapter" id="timeline" aria-labelledby="title-timeline"><h2 id="title-timeline">9 A suggested 6-month plan</h2><p>Focus on one testable question over six months. Start with existing public or authorized data and one reproducible baseline. Begin learning the basics, reviewing papers, and keeping records in month one. Adjust the pace to your coursework, compute, and progress.</p>
 <h3 id="timeline-milestones">9.1 Research milestones</h3>
-<ol class="milestones"><li><span>Months 1–2</span><div><strong>Foundations and introductory papers</strong><p>Train and explain a small model</p></div></li><li><span>Months 3–4</span><div><strong>Data audit, literature review, and reproduction</strong><p>Literature review and baselines</p></div></li><li><span>Month 5</span><div><strong>Analyze failures and narrow the question</strong><p>Motivation and hypothesis</p></div></li><li><span>Months 6–7</span><div><strong>Design, implementation, and pilots</strong><p>Working research method</p></div></li><li><span>Months 8–9</span><div><strong>Refinement and comprehensive evaluation</strong><p>Comprehensive results</p></div></li><li><span>Months 10–11</span><div><strong>Writing, figures, and discussion</strong><p>Manuscript draft</p></div></li><li><span>Month 12</span><div><strong>Revision and review</strong><p>Submit if the evidence is sufficient</p></div></li></ol>
+<ol class="milestones">
+  <li><span>Month 1</span><div><strong>Learn the basics and scope the topic</strong><p>Read core papers, run detection and evaluation on a small sample, and write a one-page feasibility plan.</p></div></li>
+  <li><span>Month 2</span><div><strong>Audit data and reproduce a baseline</strong><p>Check the data version, labels, and splits. Save a reproducible baseline and a literature comparison table.</p></div></li>
+  <li><span>Month 3</span><div><strong>Analyze failures and formulate a hypothesis</strong><p>Narrow the question using validation examples and sliced metrics. Document your hypothesis, controls, and primary metric.</p></div></li>
+  <li><span>Month 4</span><div><strong>Build a prototype and run a pilot</strong><p>Implement the smallest change, compare it with the baseline and a simple alternative, and use the evidence to decide whether to proceed.</p></div></li>
+  <li><span>Month 5</span><div><strong>Evaluate, ablate, and rerun</strong><p>Prioritize key controls and reruns. Freeze the model and protocol before final testing under the benchmark rules, then prepare the figures and tables.</p></div></li>
+  <li><span>Month 6</span><div><strong>Write, verify, and revise</strong><p>Complete a report or manuscript draft and ask a peer to check a key result. Submit when the evidence supports the paper and it meets the venue’s requirements.</p></div></li>
+</ol>
 
 <aside class="callout">
-<strong>Let evidence determine when you advance</strong>
-<p>Use the first cycle to run training and evaluation on small data, then get an interpretable baseline. If it still disagrees with the reference, continue diagnostics and keep a minimal control. If a failure cannot be reproduced, pause module design. At each review, choose to proceed, gather evidence, or narrow the topic.</p>
+<strong>Let the evidence guide your next step</strong>
+<p>At the end of each month, review the deliverable and decide whether to proceed, gather evidence, or narrow the topic. If the baseline still differs from the reference, check data and evaluation settings first. If the failure does not recur, revisit the question. A month-six deliverable can be a verifiable research report that identifies the hypotheses still to test.</p>
 </aside>
 <h3 id="foundations">9.2 Foundational resources</h3>
 <p>Choose courses for your background. Practice tensors, data loading, backpropagation, training, and evaluation. Then train a PyTorch convolutional classifier on MNIST or CIFAR-10.</p>

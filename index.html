@@ -156,7 +156,7 @@
             </details>
           </li>
           <li class="toc-entry toc-branch">
-            <a class="toc-link" href="#timeline"><span class="toc-number">9</span><span>建议的 12 个月科研计划</span></a>
+            <a class="toc-link" href="#timeline"><span class="toc-number">9</span><span>建议的 6 个月科研计划</span></a>
             <details class="toc-subsections">
               <summary aria-label="第 9 章小节"></summary>
               <ul class="toc-sublist">
@@ -581,13 +581,20 @@
 </ul>
 <ul class="link-set"><li><a href="https://www.grss-ieee.org/publications/author-resources/tgrs-information-for-authors/">TGRS 官方作者说明</a></li><li><a href="https://www.grss-ieee.org/publications/author-resources/tgrs-peer-review/">TGRS 同行评审规则</a></li><li><a href="https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-the-text-of-your-article/structure-your-article/">IEEE 论文结构</a></li><li><a href="https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/">IEEE 投稿与 AI 披露政策</a></li></ul>
 </section>
-<section class="chapter" id="timeline" aria-labelledby="title-timeline"><h2 id="title-timeline">9 建议的 12 个月科研计划</h2><p>按课程、算力与研究进展调整建议计划。前两个月打基础，以可检查的成果结束各阶段，证据充分时再投稿。</p>
+<section class="chapter" id="timeline" aria-labelledby="title-timeline"><h2 id="title-timeline">9 建议的 6 个月科研计划</h2><p>用 6 个月集中研究一个可验证的问题。选用已有的公开或已获授权的数据，从一个可复跑的基线起步。基础学习、文献调研和记录从第 1 个月开始并行推进，按课程、算力和实际进展调整节奏。</p>
 <h3 id="timeline-milestones">9.1 阶段安排</h3>
-<ol class="milestones"><li><span>第 1–2 个月</span><div><strong>基础学习与论文入门</strong><p>训练并解释一个小模型</p></div></li><li><span>第 3–4 个月</span><div><strong>数据审查、调研与复现</strong><p>综述与基线结果</p></div></li><li><span>第 5 个月</span><div><strong>分析失败，明确问题</strong><p>动机与假设</p></div></li><li><span>第 6–7 个月</span><div><strong>设计、实现与试验</strong><p>可运行的研究方法</p></div></li><li><span>第 8–9 个月</span><div><strong>迭代与全面实验</strong><p>完整实验结果</p></div></li><li><span>第 10–11 个月</span><div><strong>写作、图表与讨论</strong><p>论文初稿</p></div></li><li><span>第 12 个月</span><div><strong>修改与审阅</strong><p>证据充分时投稿</p></div></li></ol>
+<ol class="milestones">
+  <li><span>第 1 个月</span><div><strong>基础学习与初步选题</strong><p>阅读核心论文，在小样本上跑通检测和评估，写一页可行性计划。</p></div></li>
+  <li><span>第 2 个月</span><div><strong>审查数据与复现基线</strong><p>确认数据版本、标注和划分，留存一个可复跑的基线及文献对照表。</p></div></li>
+  <li><span>第 3 个月</span><div><strong>分析失败与确定假设</strong><p>用验证集上的错误案例和分组指标收窄问题，写下假设、对照和主要指标。</p></div></li>
+  <li><span>第 4 个月</span><div><strong>实现原型与先导实验</strong><p>先实现最小改动，与原基线和简单替代方案比较，根据证据决定是否继续。</p></div></li>
+  <li><span>第 5 个月</span><div><strong>验证、消融与复跑</strong><p>优先完成关键对照和复跑。冻结模型与评测协议后，按规则做最终测试并整理图表。</p></div></li>
+  <li><span>第 6 个月</span><div><strong>写作、复核与修改</strong><p>完成报告或论文初稿，请同伴复核关键结果。证据充分且满足会刊要求时再投稿。</p></div></li>
+</ol>
 
 <aside class="callout">
-<strong>按证据而不是日历推进</strong>
-<p>第一个周期用小数据跑通训练与验证，第二个周期拿到可解释的基线。如果基线还对不上，延长排查并保留最小对照；如果现象无法复现，就暂缓设计新模块。把每次阶段回顾变成继续、补证据或缩题三选一。</p>
+<strong>根据证据决定下一步</strong>
+<p>每月底核对交付物，再决定继续、补证据还是缩题。如果基线结果仍有偏差，优先排查数据和评测设置。如果失败现象无法复现，先重审问题。第 6 个月也可以交付一份可复核的研究报告，并写清哪些假设仍需验证。</p>
 </aside>
 <h3 id="foundations">9.2 基础学习资源</h3>
 <p>按基础选学课程。练习张量、数据加载、反向传播、训练与评估，再用 PyTorch 在 MNIST 或 CIFAR-10 上训练卷积分类模型。</p>
