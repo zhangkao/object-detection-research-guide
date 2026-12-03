@@ -1,6 +1,6 @@
 # 目标检测方向科研学习建议与科研流程
 
-[打开中文指南](https://zhangkao.github.io/object-detection-research-guide/) · [Read the English guide](https://zhangkao.github.io/object-detection-research-guide/en.html)
+[打开中文指南](https://zhangkao.github.io/object-detection-research-guide/index) · [Read the English guide](https://zhangkao.github.io/object-detection-research-guide/en.html)
 
 面向本科生与科研初学者，涵盖选题、数据、标注、文献、开源复现、失败分析、方法设计、实验、论文写作、时间安排与组会实践。
 

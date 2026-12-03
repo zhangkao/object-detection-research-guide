@@ -24,6 +24,7 @@ tabs.forEach((tab, index) => {
     event.preventDefault();
     if (location.hash !== tab.hash) history.replaceState(null, "", location.pathname + location.search + tab.hash);
     selectDataset(index, true);
+    syncContentsToHash();
   });
   tab.addEventListener("keydown", event => {
     const last = tabs.length - 1;
@@ -47,13 +48,69 @@ document.querySelector("[data-switch]").addEventListener("click", event => {
   link.hash = location.hash;
 });
 
-const toc = Array.from(document.querySelectorAll(".side a"));
-function highlightChapter() {
-  const byHash = location.hash.startsWith("#data-") ? "#datasets" : location.hash || "#workflow";
-  toc.forEach(link => {
-    if (link.hash === byHash) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
+const tocPanel = document.querySelector(".toc-panel");
+const tocEntries = Array.from(document.querySelectorAll(".side a"), link => ({
+  link,
+  target: document.getElementById(link.hash.slice(1)),
+  chapter: link.closest(".toc-entry"),
+}));
+const narrowLayout = matchMedia("(max-width: 720px)");
+let currentEntry;
+let scrollUpdatePending = false;
+
+function markCurrent(entry, revealSubsections = false) {
+  if (entry !== currentEntry) {
+    currentEntry?.link.removeAttribute("aria-current");
+    currentEntry?.chapter.querySelector(".toc-link").classList.remove("is-current-chapter");
+    entry.link.setAttribute("aria-current", "location");
+    entry.chapter.querySelector(".toc-link").classList.add("is-current-chapter");
+    currentEntry = entry;
+  }
+
+  const subsectionList = entry.link.closest(".toc-subsections");
+  if (revealSubsections && subsectionList) subsectionList.open = true;
 }
-highlightChapter();
-window.addEventListener("hashchange", highlightChapter);
+
+function syncContentsToHash() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) {
+    updateContentsOnScroll();
+    return;
+  }
+
+  const entry = tocEntries.find(item => item.target === target) ??
+    tocEntries.findLast(item => item.target.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) ??
+    tocEntries[0];
+
+  markCurrent(entry, true);
+}
+
+function updateContentsOnScroll() {
+  scrollUpdatePending = false;
+  const atBottom = window.scrollY > 0 &&
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = atBottom ? tocEntries.at(-1) :
+    tocEntries.findLast(({ target }) => target.getBoundingClientRect().top <= 80) ?? tocEntries[0];
+
+  markCurrent(current);
+}
+
+function syncContentsLayout() {
+  tocPanel.open = !narrowLayout.matches;
+}
+
+tocPanel.addEventListener("click", event => {
+  if (narrowLayout.matches && event.target.closest("a") && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    tocPanel.open = false;
+  }
+});
+window.addEventListener("scroll", () => {
+  if (!scrollUpdatePending) {
+    scrollUpdatePending = true;
+    requestAnimationFrame(updateContentsOnScroll);
+  }
+}, { passive: true });
+window.addEventListener("hashchange", syncContentsToHash);
+narrowLayout.addEventListener("change", syncContentsLayout);
+syncContentsLayout();
+syncContentsToHash();
